@@ -1,0 +1,6 @@
+k= 1 (block 0): 31.893M it/s  x of k=1 1.000  CV 0.14%
+k= 8 (block 1): 30.663M it/s  x of k=1 0.961  CV 0.05%
+k=16 (block 2): 30.621M it/s  x of k=1 0.960  CV 0.13%
+k=32 (block 3): 31.771M it/s  x of k=1 0.996  CV 0.39%
+k=64 (block 4): 25.861M it/s  x of k=1 0.811  CV 1.32%
+k= 1 (block 5): 31.972M it/s  x of k=1 1.002  CV 0.37%

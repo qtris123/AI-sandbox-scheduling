@@ -1,0 +1,2 @@
+pool [0, 1, 2, 3, 4, 5, 6, 7], 6,000,000 iterations per process, 1 rounds x 13 configs
+round 1/1 done

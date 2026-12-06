@@ -1,0 +1,9 @@
+== tidesand_t0.50
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 478.0673338077031, "t80_s": 342.3617147747427, "throughput_per_hr": 2523.6466658325676, "calls": 300, "pool_cores": 56}
+== tidesand_t0.65
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 397.1290590390563, "t80_s": 300.53333287127316, "throughput_per_hr": 2874.8890904892583, "calls": 300, "pool_cores": 56}
+== tidesand_t0.75
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 431.4409129442647, "t80_s": 331.03015574626625, "throughput_per_hr": 2610.034116233972, "calls": 300, "pool_cores": 56}
+== tidesand_floor8
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 373.734752130229, "t80_s": 284.459959872067, "throughput_per_hr": 3037.3343242703663, "calls": 300, "pool_cores": 56}
+done

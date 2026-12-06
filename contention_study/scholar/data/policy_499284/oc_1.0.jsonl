@@ -1,0 +1,19 @@
+{"part": "call", "agent": 0, "call": 0, "limit": 2, "procs": 1, "exec_s": 1.8168878057040274, "held_s": 0.0, "t_end": 2.502108587883413, "alone_s": 0.818088870967742}
+{"part": "call", "agent": 5, "call": 0, "limit": 4, "procs": 1, "exec_s": 1.2137859310023487, "held_s": 0.0, "t_end": 5.26974542113021, "alone_s": 0.5556041612903225}
+{"part": "call", "agent": 0, "call": 1, "limit": 2, "procs": 1, "exec_s": 1.3726149131543934, "held_s": 0.0, "t_end": 5.558429973199964, "alone_s": 0.6089425806451613}
+{"part": "sandbox", "agent": 0, "life_s": 5.557202592957765}
+{"part": "call", "agent": 5, "call": 1, "limit": 4, "procs": 1, "exec_s": 1.6194203007034957, "held_s": 0.0, "t_end": 7.478168816771358, "alone_s": 0.7483189032258064}
+{"part": "sandbox", "agent": 5, "life_s": 4.475054686889052}
+{"part": "call", "agent": 1, "call": 0, "limit": 8, "procs": 8, "exec_s": 1.1762011870741844, "held_s": 0.0, "t_end": 9.359319439157844, "alone_s": 0.4732222258064516}
+{"part": "call", "agent": 1, "call": 1, "limit": 8, "procs": 1, "exec_s": 0.859122462105006, "held_s": 0.0, "t_end": 10.894469163846225, "alone_s": 0.39404667741935484}
+{"part": "sandbox", "agent": 1, "life_s": 4.592630004975945}
+{"part": "call", "agent": 2, "call": 0, "limit": 2, "procs": 2, "exec_s": 1.870142811909318, "held_s": 0.0, "t_end": 12.447682892903686, "alone_s": 0.8429234838709677}
+{"part": "call", "agent": 2, "call": 1, "limit": 2, "procs": 1, "exec_s": 1.3460060912184417, "held_s": 0.0, "t_end": 14.978645340073854, "alone_s": 0.6622037096774194}
+{"part": "sandbox", "agent": 2, "life_s": 5.376326167955995}
+{"part": "call", "agent": 3, "call": 0, "limit": 2, "procs": 1, "exec_s": 0.7483195876702666, "held_s": 0.0, "t_end": 15.604292178992182, "alone_s": 0.3650827741935484}
+{"part": "call", "agent": 4, "call": 0, "limit": 2, "procs": 1, "exec_s": 0.7200809950008988, "held_s": 0.0, "t_end": 17.283056696876884, "alone_s": 0.3040828387096774}
+{"part": "call", "agent": 3, "call": 1, "limit": 2, "procs": 1, "exec_s": 1.2231227518059313, "held_s": 0.0, "t_end": 18.0822209790349, "alone_s": 0.5044304838709678}
+{"part": "sandbox", "agent": 3, "life_s": 5.179372341372073}
+{"part": "call", "agent": 4, "call": 1, "limit": 2, "procs": 1, "exec_s": 0.9341218550689518, "held_s": 0.0, "t_end": 19.94726074114442, "alone_s": 0.4591613548387097}
+{"part": "sandbox", "agent": 4, "life_s": 3.743523414246738}
+{"part": "summary", "policy": "overcommit", "theta": 1.0, "wall_s": 19.947582881897688, "t80_s": 17.28304251981899, "throughput_per_hr": 1999.647918494038, "calls": 12, "pool_cores": 32}

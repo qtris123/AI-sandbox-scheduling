@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "label": "03_overcommit_0.6",
+  "policy": "overcommit",
+  "policy_opts": "theta=0.6",
+  "pool_cpus": 56,
+  "pool_mem_mb": 0,
+  "tasks": 60,
+  "t0": 3861078.190552149,
+  "makespan_s": 380.4952174979262,
+  "t80_s": 275.16306773899123,
+  "source": "policy_emu.py (CPU-only emulation)"
+}

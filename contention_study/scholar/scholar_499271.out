@@ -1,0 +1,13 @@
+job scholar_499271 on scholar-a002.rcac.purdue.edu, pool CPUs: 0,1,2,3,4,5,6,7
+allowed CPUs: 128; sockets: [0, 1]; cores per socket: {0: 64, 1: 64}; threads per core: 1; using socket 0
+done: data/scholar_499271
+total 59
+-rw-r--r-- 1 vo43 student   16 Dec  4 18:01 cpus.txt
+-rw-r--r-- 1 vo43 student 6739 Dec  4 18:03 node_info_after.txt
+-rw-r--r-- 1 vo43 student 6739 Dec  4 18:01 node_info_before.txt
+-rw-r--r-- 1 vo43 student  106 Dec  4 18:01 pick_cpus.log
+-rw-r--r-- 1 vo43 student 1834 Dec  4 18:02 speed_curve.jsonl
+-rw-r--r-- 1 vo43 student 1834 Dec  4 18:02 speed_curve.log
+-rw-r--r-- 1 vo43 student 1917 Dec  4 18:03 speed_curve_repeat.jsonl
+-rw-r--r-- 1 vo43 student 1917 Dec  4 18:03 speed_curve_repeat.log
+-rw-r--r-- 1 vo43 student  102 Dec  4 18:02 tool_contention.log

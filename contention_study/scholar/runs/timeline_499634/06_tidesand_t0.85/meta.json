@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "label": "06_tidesand_t0.85",
+  "policy": "tidesand",
+  "policy_opts": "target=0.85",
+  "pool_cpus": 56,
+  "pool_mem_mb": 0,
+  "tasks": 60,
+  "t0": 3862179.314559835,
+  "makespan_s": 362.26452617999166,
+  "t80_s": 261.3152143061161,
+  "source": "policy_emu.py (CPU-only emulation)"
+}

@@ -1,0 +1,19 @@
+== strict_a
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 961.5395637252368, "t80_s": 746.9707854939625, "throughput_per_hr": 1156.6717424278484, "calls": 300, "pool_cores": 56}
+== oc_0.6
+{"part": "summary", "policy": "overcommit", "theta": 0.6, "wall_s": 389.3055692128837, "t80_s": 275.9594440739602, "throughput_per_hr": 3130.8948418103, "calls": 300, "pool_cores": 56}
+== oc_0.8
+{"part": "summary", "policy": "overcommit", "theta": 0.8, "wall_s": 354.08151705609635, "t80_s": 250.61724906321615, "throughput_per_hr": 3447.4881646397093, "calls": 300, "pool_cores": 56}
+== oc_1.0
+{"part": "summary", "policy": "overcommit", "theta": 1.0, "wall_s": 304.7764803809114, "t80_s": 221.96288519212976, "throughput_per_hr": 3892.5426620406683, "calls": 300, "pool_cores": 56}
+== tidesand
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 370.09861103305593, "t80_s": 269.4554245900363, "throughput_per_hr": 3206.467271217625, "calls": 300, "pool_cores": 56}
+== strict_b
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 970.4178425301798, "t80_s": 752.5743326297961, "throughput_per_hr": 1148.0593511352401, "calls": 300, "pool_cores": 56}
+== tidesand_2
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 367.9860286489129, "t80_s": 271.949333216995, "throughput_per_hr": 3177.062395334477, "calls": 300, "pool_cores": 56}
+== oc_0.8_2
+{"part": "summary", "policy": "overcommit", "theta": 0.8, "wall_s": 346.64470137516037, "t80_s": 245.57535564806312, "throughput_per_hr": 3518.268344638818, "calls": 300, "pool_cores": 56}
+== strict_c
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 973.2960141967051, "t80_s": 742.4517843467183, "throughput_per_hr": 1163.7119314895738, "calls": 300, "pool_cores": 56}
+done

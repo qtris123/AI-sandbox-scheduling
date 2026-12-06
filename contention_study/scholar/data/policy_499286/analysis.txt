@@ -1,0 +1,12 @@
+reference = slowest of 4 strict runs (strict_a, strict_b, strict_c, strict_d); fidelity counts calls with ref>=1 s, inflation<10%
+run          calls/h x strict fid% (exec) fid% (leave-one-out ref) fid% (incl. hold) med infl p95 infl held s  wall
+strict_a        2361     1.00        93.5                     93.5              93.5    0.937    1.122   0.00   657
+oc_0.6          4504     1.91        92.4                      nan              92.4    0.930    1.121   0.00   347
+oc_0.8          5134     2.17        89.8                      nan              89.8    0.932    1.161   0.00   298
+oc_0.8_2        5105     2.16        93.0                      nan              93.0    0.936    1.127   0.00   297
+oc_1.0          5437     2.30        90.9                      nan              90.9    0.938    1.143   0.00   283
+tidesand        4918     2.08        94.3                      nan              49.5    0.929    1.111   3.20   304
+tidesand_2      5301     2.25        95.1                      nan              52.3    0.925    1.095   2.96   288
+strict_b        2284     0.97        94.3                     94.3              94.3    0.942    1.109   0.00   663
+strict_c        2262     0.96        95.6                     95.6              95.6    0.942    1.089   0.00   679
+strict_d        2436     1.03        94.8                     94.8              94.8    0.937    1.089   0.00   660

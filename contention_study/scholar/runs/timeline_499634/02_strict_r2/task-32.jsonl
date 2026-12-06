@@ -1,0 +1,7 @@
+{"event": "start", "task": 32, "t": 3860563.133843895}
+{"event": "call", "task": 32, "turn": 0, "tool": "burn1", "procs": 1, "t_req": 3860563.133861408, "t_resp": 3860569.431937397, "t_tool_start": 3860569.431937397, "llm_spec": 6.2979986762506535, "llm_obs": 6.2980759888887405, "hold_s": 0.0, "tool_s": 12.240027094259858, "reserved": 8}
+{"event": "call", "task": 32, "turn": 1, "tool": "burn1", "procs": 1, "t_req": 3860581.700674427, "t_resp": 3860602.171733552, "t_tool_start": 3860602.171733552, "llm_spec": 20.470960998622218, "llm_obs": 20.471059124916792, "hold_s": 0.0, "tool_s": 7.263848341070116, "reserved": 1.0}
+{"event": "call", "task": 32, "turn": 2, "tool": "burn", "procs": 8, "t_req": 3860609.460804739, "t_resp": 3860622.97825906, "t_tool_start": 3860622.97825906, "llm_spec": 13.5173113882455, "llm_obs": 13.517454321030527, "hold_s": 0.0, "tool_s": 14.24206168204546, "reserved": 1.0}
+{"event": "call", "task": 32, "turn": 3, "tool": "burn1", "procs": 1, "t_req": 3860637.247681522, "t_resp": 3860649.794297126, "t_tool_start": 3860649.794297126, "llm_spec": 12.546540921012218, "llm_obs": 12.546615604311228, "hold_s": 0.0, "tool_s": 5.489588456228375, "reserved": 8}
+{"event": "call", "task": 32, "turn": 4, "tool": "burn", "procs": 8, "t_req": 3860655.309774641, "t_resp": 3860665.915414033, "t_tool_start": 3860665.915414033, "llm_spec": 10.605558332408417, "llm_obs": 10.605639392044395, "hold_s": 0.0, "tool_s": 5.3661541743204, "reserved": 8}
+{"event": "end", "task": 32, "t": 3860671.322092774}

@@ -1,0 +1,93 @@
+== 01_strict_r1
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 21.86546514183283, "t80_s": 12.034495943691581, "throughput_per_hr": 5743.489409395027, "calls": 24, "pool_cores": 56}
+== 02_strict_r2
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 22.572761602234095, "t80_s": 12.10476454300806, "throughput_per_hr": 5710.148244058579, "calls": 24, "pool_cores": 56}
+== 03_overcommit_0.6
+{"part": "summary", "policy": "overcommit", "theta": 0.6, "wall_s": 33.597840887028724, "t80_s": 23.56891675107181, "throughput_per_hr": 2932.67614842149, "calls": 24, "pool_cores": 56}
+== 04_overcommit_1.0
+{"part": "summary", "policy": "overcommit", "theta": 1.0, "wall_s": 33.3243121993728, "t80_s": 23.53298674337566, "throughput_per_hr": 2937.1537388664324, "calls": 24, "pool_cores": 56}
+== 05_tidesand_t0.65
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 19.489931465126574, "t80_s": 13.064258767291903, "throughput_per_hr": 5290.770891116384, "calls": 24, "pool_cores": 56}
+== 06_tidesand_t0.85
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 19.27708716597408, "t80_s": 13.117549786809832, "throughput_per_hr": 5269.276741720672, "calls": 24, "pool_cores": 56}
+
+=== 01_strict_r1 (policy=strict, makespan=21.9s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |mm#####mmmmmmmlllmmmmmmmm##                                             |
+  task  1 | mm###mm###mmmmmm#####                                                  |
+  task  2 |  mmmllmmmm#mmmmllll                                                    |
+  task  3 |   mmmmlllmmm####mmllll                                                 |
+  task  4 |    mmllllmmllllllmmmm###                                               |
+  task  5 |     mmmm###mmmmm##mmmmmmml                                             |
+  task  6 |      mmmlllmm##mmmm##                                                  |
+  task  7 |       .............mmmlllmmmmmm####mmmmmmmllll                         |
+  procs   |   8++922+++ 1++++++++98998      888       1111                         | (pool=56; '+' means >=10)
+          0s                                                                 33.6s
+
+=== 02_strict_r2 (policy=strict, makespan=22.6s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |mm#####mmmmmmmlllmmmmmmm###                                             |
+  task  1 | mm#####mm####mmmmm######                                               |
+  task  2 |  mmmllmmmm#mmmmllll                                                    |
+  task  3 |   mmmmllmmmm####mmlll                                                  |
+  task  4 |    mmlllmmmllllllmmmm###                                               |
+  task  5 |     mmmm####mmmm###mmmmmmml                                            |
+  task  6 |      mmmlllmm##mmmm##                                                  |
+  task  7 |       .............mmmlllmmmmmm#####mmmmmmmllll                        |
+  procs   |   8++++2 9++9+++29+++8++981     8888       1111                        | (pool=56; '+' means >=10)
+          0s                                                                 33.6s
+
+=== 03_overcommit_0.6 (policy=overcommit, makespan=33.6s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |mm#####mmmmmmllllmmmmmmm##                                              |
+  task  1 | .....mmm##mmm####mmmmm######                                           |
+  task  2 |  ..........mmmllmmmm##mmmlllll                                         |
+  task  3 |   ................mmmmllmmmm####mmllll                                 |
+  task  4 |    ..................................mmmlllmmllllllmmmm###             |
+  task  5 |     ....................mmmm####mmmm###mmmmmmml                        |
+  task  6 |      ..........................mmmlllm###mmm##                         |
+  task  7 |       ......................................mmmllmmmmmmm####mmmmmmmllll|
+  procs   |   8888  88   99+8    81++8991+++  122988911  822211     8+88       1111| (pool=56; '+' means >=10)
+          0s                                                                 33.6s
+
+=== 04_overcommit_1.0 (policy=overcommit, makespan=33.3s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |mm#####mmmmmmmlllmmmmmmm##                                              |
+  task  1 | .....mmm##mmm###mmmmmm#####                                            |
+  task  2 |  ..........mmmllmmmm##mmmllll                                          |
+  task  3 |   ................mmmmlllmmm####mmlll                                  |
+  task  4 |    .....................mmmlllmmllllllmmmm####                         |
+  task  5 |     ...........................mmmm###mmmmm###mmmmmmll                 |
+  task  6 |      ................................mmmlllmm##mmmm##                  |
+  task  7 |       ......................................mmmllmmmmmmm####mmmmmmmlll |
+  procs   |   8888  88   99+     899+8922988 12++9   11+++811  881  8888       111 | (pool=56; '+' means >=10)
+          0s                                                                 33.6s
+
+=== 05_tidesand_t0.65 (policy=tidesand, makespan=19.5s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |mm#####mmmmmmmlllmmmmmmm##                                              |
+  task  1 | .mm###mm####mmmmm######                                                |
+  task  2 |  ..mmmllmmmm#mmmmllll                                                  |
+  task  3 |   ...mmmmlllmmm####mmllll                                              |
+  task  4 |    ....mmmlllmmllllllmmmm###                                           |
+  task  5 |     .....mmmm####mmmm###mmmmmmml                                       |
+  task  6 |      ......mmmmllmm##mmmm##                                            |
+  task  7 |       ........mmmllmmmmmmm####mmmmmmmllll                              |
+  procs   |   88++11 9++919++++++9+998++88 1     1111                              | (pool=56; '+' means >=10)
+          0s                                                                 33.6s
+
+=== 06_tidesand_t0.85 (policy=tidesand, makespan=19.3s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |mm#####mmmmmmmlllmmmmmmmm##                                             |
+  task  1 | .mm###mm###mmmmmm#####                                                 |
+  task  2 |  ..mmmllmmmm#mmmmllll                                                  |
+  task  3 |   ...mmmmlllmmm####mmllll                                              |
+  task  4 |    ....mmmlllmmllllllmmmm###                                           |
+  task  5 |     .....mmmm####mmmm###mmmmmmml                                       |
+  task  6 |      ......mmmmlllmm##mmm##                                            |
+  task  7 |       ........mmmllmmmmmmm###mmmmmmmllll                               |
+  procs   |   88++11 9+29 9+++++++999+++8  1     111                               | (pool=56; '+' means >=10)
+          0s                                                                 33.6s
+
+Wrote interactive report -> /home/vo43/EcoAI/contention_study/scholar/runs/timeline_499630/report.html
+done

@@ -1,0 +1,9 @@
+== strict_c
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 679.1329587367363, "t80_s": 488.8551579080522, "throughput_per_hr": 2262.265176320407, "calls": 384, "pool_cores": 32}
+== tidesand_2
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 288.2787726903334, "t80_s": 208.63429411128163, "throughput_per_hr": 5300.758462125709, "calls": 384, "pool_cores": 32}
+== strict_d
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 659.7548915748484, "t80_s": 454.00364724500105, "throughput_per_hr": 2435.927567346602, "calls": 384, "pool_cores": 32}
+== oc_0.8_2
+{"part": "summary", "policy": "overcommit", "theta": 0.8, "wall_s": 297.4856892041862, "t80_s": 216.64191980985925, "throughput_per_hr": 5104.829208357442, "calls": 384, "pool_cores": 32}
+done

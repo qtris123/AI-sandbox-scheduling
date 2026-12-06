@@ -1,0 +1,3 @@
+[submodule "contention_study/tidelet"]
+	path = contention_study/tidelet
+	url = https://github.com/TideSand/tidelet.git

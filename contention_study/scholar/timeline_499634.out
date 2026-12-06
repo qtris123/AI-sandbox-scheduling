@@ -1,0 +1,405 @@
+== 01_strict_r1
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 979.3452107659541, "t80_s": 751.3504906059243, "throughput_per_hr": 1149.9293749089456, "calls": 300, "pool_cores": 56}
+== 02_strict_r2
+{"part": "summary", "policy": "strict", "theta": 0.8, "wall_s": 976.98433114402, "t80_s": 756.5370974061079, "throughput_per_hr": 1142.0457806528502, "calls": 300, "pool_cores": 56}
+== 03_overcommit_0.6
+{"part": "summary", "policy": "overcommit", "theta": 0.6, "wall_s": 380.49425547383726, "t80_s": 275.16306773899123, "throughput_per_hr": 3139.9562706560464, "calls": 300, "pool_cores": 56}
+== 04_overcommit_1.0
+{"part": "summary", "policy": "overcommit", "theta": 1.0, "wall_s": 306.21105090202764, "t80_s": 224.68500394094735, "throughput_per_hr": 3845.3834695041774, "calls": 300, "pool_cores": 56}
+== 05_tidesand_t0.65
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 414.13699897006154, "t80_s": 302.52981133712456, "throughput_per_hr": 2855.9168968548365, "calls": 300, "pool_cores": 56}
+== 06_tidesand_t0.85
+{"part": "summary", "policy": "tidesand", "theta": 0.8, "wall_s": 362.26354523096234, "t80_s": 261.3152143061161, "throughput_per_hr": 3306.351688301901, "calls": 300, "pool_cores": 56}
+
+=== 01_strict_r1 (policy=strict, makespan=979.3s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |#mlmm###                                                                |
+  task  1 |m#mmlmlll                                                               |
+  task  2 |m#mlllm#                                                                |
+  task  3 |m#m#ml#m#                                                               |
+  task  4 |m##m###l                                                                |
+  task  5 | mllmllml                                                               |
+  task  6 | m#llmm#l                                                               |
+  task  7 | .......ll#mm#l                                                         |
+  task  8 | .......mlm#l##                                                         |
+  task  9 | .......mllmllm##                                                       |
+  task 10 |  ......##lm#l##                                                        |
+  task 11 |  ......m#ml##ml                                                        |
+  task 12 |  .......mll#mlm#ml                                                     |
+  task 13 |  .......m##m##ml                                                       |
+  task 14 |   ...........mlll#lm#                                                  |
+  task 15 |   ............mm#m#mlml                                                |
+  task 16 |   ...........mmmmlmmmlml##                                             |
+  task 17 |   .............m#lmlmm##l                                              |
+  task 18 |   .............ml##l#ll                                                |
+  task 19 |    .............m##mll                                                 |
+  task 20 |    ...............m##mm#ml#                                            |
+  task 21 |    ..................mml##lm#                                          |
+  task 22 |    ....................lmlmllml                                        |
+  task 23 |     ..................lm#mlmll                                         |
+  task 24 |     .....................mm####lmll                                    |
+  task 25 |     ..................mmllllm#l                                        |
+  task 26 |     .....................mmllmlm#m#                                    |
+  task 27 |     ......................m#ml#ll                                      |
+  task 28 |      .........................m##m##m#                                 |
+  task 29 |      ........................mml##l##                                  |
+  task 30 |      .......................mmmllm#ll                                  |
+  task 31 |      ............................lll##                                 |
+  task 32 |       ........................mlmlm#ml#                                |
+  task 33 |       .............................m#lm##l                             |
+  task 34 |       ............................mllll#ll                             |
+  task 35 |       ...............................mllmllm##                         |
+  task 36 |       ..............................mm####lm#                          |
+  task 37 |        ................................m#mlm#lml                       |
+  task 38 |        ...............................ml#lm#l                          |
+  task 39 |        ...............................m##m##l                          |
+  task 40 |        ...................................##m#lml                      |
+  task 41 |         .....................................ll##lm#                   |
+  task 42 |         ..................................mlll##l                      |
+  task 43 |         .....................................lm#llm#m#                 |
+  task 44 |         .....................................ml#llm#m#                 |
+  task 45 |         .......................................m#m#lml#                |
+  task 46 |          ....................................mml#m###                  |
+  task 47 |          .......................................m#mml##m#ml            |
+  task 48 |          ........................................m#mll#m#              |
+  task 49 |          ..........................................mlml#m#m#           |
+  task 50 |           ...........................................mlmlll#mmm#       |
+  task 51 |           ...........................................m##llm#           |
+  task 52 |           ............................................m##mllml         |
+  task 53 |           ..............................................m#mm#lmll      |
+  task 54 |           ............................................mlm###ml         |
+  task 55 |            ...............................................m###m##      |
+  task 56 |            .................................................lm##l##    |
+  task 57 |            ................................................mlll##m#    |
+  task 58 |            ...................................................mlm#llmm#|
+  task 59 |             .................................................mllml###  |
+  procs   | ++++2++1+++++9+++989+11++++2+2++ 8++++1++99+++++93++29+ 983+++9++89 8 8| (pool=56; '+' means >=10)
+          0s                                                                979.3s
+
+=== 02_strict_r2 (policy=strict, makespan=977.0s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |#mlmm###                                                                |
+  task  1 |m#mmlmlll                                                               |
+  task  2 |m#mllll#                                                                |
+  task  3 |m###ml#m#                                                               |
+  task  4 |m##m##ml                                                                |
+  task  5 | mllmlll                                                                |
+  task  6 | m#llmm#l                                                               |
+  task  7 | .......ll#mm#l                                                         |
+  task  8 | .......ml#ml##                                                         |
+  task  9 | .......mllmllm##                                                       |
+  task 10 |  ......m#lm#ml#                                                        |
+  task 11 |  ......m#ml##ml                                                        |
+  task 12 |  .......mll#mlm#ml                                                     |
+  task 13 |  ............m##m###ll                                                 |
+  task 14 |   ......mll#ll##                                                       |
+  task 15 |   ...........mm##l#llml                                                |
+  task 16 |   ............mmmlmmmmlll##                                            |
+  task 17 |   .............m#lmlmm##l                                              |
+  task 18 |   .............ml#ml#l                                                 |
+  task 19 |    ............ml##lll                                                 |
+  task 20 |    ...............m##mm#l#                                             |
+  task 21 |    ..................mml##lm#                                          |
+  task 22 |    ..................mlllmlll                                          |
+  task 23 |     ..................ml#mlmll                                         |
+  task 24 |     ..................mm####lmml                                       |
+  task 25 |     .....................mmlllm#l                                      |
+  task 26 |     ......................mmllmlm#m#                                   |
+  task 27 |     ......................m#lm#ll                                      |
+  task 28 |      .......................m#####m#                                   |
+  task 29 |      ........................mlm#lm##                                  |
+  task 30 |      ........................mmmlml#ll                                 |
+  task 31 |      ..........................mlll##                                  |
+  task 32 |       ..........................mlmlm#ml#                              |
+  task 33 |       ...........................m#ml##l                               |
+  task 34 |       ..............................mlmll#l                            |
+  task 35 |       ..............................mllmllm##                          |
+  task 36 |       ..............................m##m#ll#                           |
+  task 37 |        .............................mm#ml##lml                         |
+  task 38 |        ...............................ml#ml#ll                         |
+  task 39 |        ...........................................m##m#m#l             |
+  task 40 |        .................................##m#lml                        |
+  task 41 |         .....................................mll##lm#                  |
+  task 42 |         ....................................mmll##ml                   |
+  task 43 |         .................................ll#mlm#m#                     |
+  task 44 |         ...................................ml#llm#m#                   |
+  task 45 |         .....................................#m#lml#                   |
+  task 46 |          ......................................mlm#####                |
+  task 47 |          ....................................m#mll#m##l                |
+  task 48 |          ..........................................m##llm##            |
+  task 49 |          ..........................................mlllm##m#           |
+  task 50 |           .........................................mlmlll#mmm#         |
+  task 51 |           ..........................................m#m#ll#            |
+  task 52 |           .............................................m##mllml        |
+  task 53 |           ..................................................#mm#mllll  |
+  task 54 |           ............................................mll###ml         |
+  task 55 |            ..............................................m###m##       |
+  task 56 |            ...............................................ml##ml##     |
+  task 57 |            ................................................mlll#m#     |
+  task 58 |            ..................................................mllm#llmm#|
+  task 59 |             .................................................mlmlml##  |
+  procs   | ++3+3++1++2++2++9++++33++8++++8+++++++81+8++9+939+9+ ++8++++++9999 99 8| (pool=56; '+' means >=10)
+          0s                                                                979.3s
+
+=== 03_overcommit_0.6 (policy=overcommit, makespan=380.5s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |#mllm####                                                               |
+  task  1 |m#mmlmllml                                                              |
+  task  2 |m#mllll#                                                                |
+  task  3 |m#m#lm##                                                                |
+  task  4 |m##m###l                                                                |
+  task  5 | mllmllml                                                               |
+  task  6 | m#llmm#l                                                               |
+  task  7 | ll##m#l                                                                |
+  task  8 | mlm#l#m#                                                               |
+  task  9 | mllmlmlm##                                                             |
+  task 10 |  ##lm#l##                                                              |
+  task 11 |  m#ml##ml                                                              |
+  task 12 |  mml#mlm##ll                                                           |
+  task 13 |  m##m###ll                                                             |
+  task 14 |   lll#ll##                                                             |
+  task 15 |   mm#l#mlml                                                            |
+  task 16 |   mmmlmmmllml#                                                         |
+  task 17 |   mm#lllmm##l                                                          |
+  task 18 |   mlm#ll#l                                                             |
+  task 19 |    m###lml                                                             |
+  task 20 |    m###m#ml#                                                           |
+  task 21 |    mml###l#                                                            |
+  task 22 |    mlllmlll                                                            |
+  task 23 |     lm#mlmll                                                           |
+  task 24 |     m###m#lmml                                                         |
+  task 25 |     mmllllm#l                                                          |
+  task 26 |     .mlmlllm#m#                                                        |
+  task 27 |     .m#l##ll                                                           |
+  task 28 |      ..m#m###m##                                                       |
+  task 29 |      ..mmlm#l##                                                        |
+  task 30 |      ...mmlml#lml                                                      |
+  task 31 |      ...lll##                                                          |
+  task 32 |       ...mlmlm##l#                                                     |
+  task 33 |       ....#ml###l                                                      |
+  task 34 |       ....mllml#ll                                                     |
+  task 35 |       ....mlllmll###                                                   |
+  task 36 |       ....m##m#mlm#                                                    |
+  task 37 |        ....m#mll#mlml                                                  |
+  task 38 |        ...mll#ml#l                                                     |
+  task 39 |        ....m##m#m#l                                                    |
+  task 40 |        ....m#m#mlml                                                    |
+  task 41 |         ....ll##ll#                                                    |
+  task 42 |         ...mmllm##l                                                    |
+  task 43 |         ....ll#mlm#m##                                                 |
+  task 44 |         ....ml#llm#m#                                                  |
+  task 45 |         ....m#m#lml#                                                   |
+  task 46 |          ...mmll###m#                                                  |
+  task 47 |          ....m#mll#m##ll                                               |
+  task 48 |          ....m##llm##                                                  |
+  task 49 |          .......mlmlm##m#                                              |
+  task 50 |           ......mllmlm#mm#                                             |
+  task 51 |           .....m#m#llm#                                                |
+  task 52 |           ......m##mllml                                               |
+  task 53 |           ......m#mm#lmlll                                             |
+  task 54 |           .......ml##m#l                                               |
+  task 55 |            ......m###m##                                               |
+  task 56 |            ......mlm#l###                                              |
+  task 57 |            ......mllll#m#                                              |
+  task 58 |            ......mllm#llmm#                                            |
+  task 59 |             ......mllml##                                              |
+  procs   | +++++++++++++++++++++++++ 8                                            | (pool=56; '+' means >=10)
+          0s                                                                979.3s
+
+=== 04_overcommit_1.0 (policy=overcommit, makespan=306.2s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |#mllm####                                                               |
+  task  1 |m#mmlmllml                                                              |
+  task  2 |m#mllll#                                                                |
+  task  3 |m#m#ml##                                                                |
+  task  4 |m##m##ml                                                                |
+  task  5 | mllmllll                                                               |
+  task  6 | m#llmm##l                                                              |
+  task  7 | ll##m#ll                                                               |
+  task  8 | mlm#l###                                                               |
+  task  9 | mllmlml###                                                             |
+  task 10 |  ##lm#l##                                                              |
+  task 11 |  m#ml##ml                                                              |
+  task 12 |  mml#mlm##mll                                                          |
+  task 13 |  m##m###mll                                                            |
+  task 14 |   lll#ll###                                                            |
+  task 15 |   mm#l#mllmll                                                          |
+  task 16 |   mmmlmmmllml##                                                        |
+  task 17 |   mm#lllmm##ll                                                         |
+  task 18 |   ml##l#lll                                                            |
+  task 19 |    m###lll                                                             |
+  task 20 |    m###mm#mll#                                                         |
+  task 21 |    mml###lm#                                                           |
+  task 22 |    mlllmlllll                                                          |
+  task 23 |     lm#mllmll                                                          |
+  task 24 |     m######llmll                                                       |
+  task 25 |     mmlllm##l                                                          |
+  task 26 |     mmlllllm#m##                                                       |
+  task 27 |     m##lm#lml                                                          |
+  task 28 |      #####m##m##                                                       |
+  task 29 |      mlm##ll###                                                        |
+  task 30 |      mmmlll##ll                                                        |
+  task 31 |      mlll##                                                            |
+  task 32 |       lmll###ml#                                                       |
+  task 33 |       m#ml###l                                                         |
+  task 34 |       mlllml#ll                                                        |
+  task 35 |       mlmlmlml##                                                       |
+  task 36 |       mm##m##llm#                                                      |
+  task 37 |        m##mllm#llml                                                    |
+  task 38 |        ml##lm#l                                                        |
+  task 39 |        m##m###l                                                        |
+  task 40 |        m##m#mlml                                                       |
+  task 41 |         lll###lm#                                                      |
+  task 42 |         mllll##ml                                                      |
+  task 43 |         mll##mlmm#m#                                                   |
+  task 44 |         ml###llm#m#                                                    |
+  task 45 |         m####lml#                                                      |
+  task 46 |          mll#m####                                                     |
+  task 47 |          m#mlm##m##l                                                   |
+  task 48 |          m#mllm##                                                      |
+  task 49 |          mlllll#m##                                                    |
+  task 50 |           mllmll#mmm#                                                  |
+  task 51 |           ###m#ll#                                                     |
+  task 52 |           m###mllml                                                    |
+  task 53 |           m##mm#mllll                                                  |
+  task 54 |           mllm###ml                                                    |
+  task 55 |            ########                                                    |
+  task 56 |            llm##l##                                                    |
+  task 57 |            mllll#m#                                                    |
+  task 58 |            mll##lmlm##                                                 |
+  task 59 |             lllml###                                                   |
+  procs   | ++++++++++++++++++++18                                                 | (pool=56; '+' means >=10)
+          0s                                                                979.3s
+
+=== 05_tidesand_t0.65 (policy=tidesand, makespan=414.1s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |#mllm#H#HH#                                                             |
+  task  1 |m#mHlmHHHll                                                             |
+  task  2 |m#mHHlHlm#                                                              |
+  task  3 |m#m#mHmH#HH#                                                            |
+  task  4 |m##m#H#mHH                                                              |
+  task  5 | mllmllml                                                               |
+  task  6 | m#HHmmmH#HH                                                            |
+  task  7 | ll##mH#HH                                                              |
+  task  8 | mlm#HlH##HH#                                                           |
+  task  9 | mllmlml##                                                              |
+  task 10 |  ##Hm#mHHHH#                                                           |
+  task 11 |  m#mHmH#HH#mHl                                                         |
+  task 12 |  mml#mHHmHH##HHl                                                       |
+  task 13 |  m#H#mH#HH#mHl                                                         |
+  task 14 |   Hll#HHlmH##                                                          |
+  task 15 |   mm#mHlH#mHHlmHl                                                      |
+  task 16 |   mmmHlmmmHHlm#                                                        |
+  task 17 |   mmH#HHmHHlmmH##HH                                                    |
+  task 18 |   mHl#mHHHH#Hl                                                         |
+  task 19 |    mH#H##HHlHHl                                                        |
+  task 20 |    mH#H##mmH#HHlH#                                                     |
+  task 21 |    mmHl#H#HHmH#                                                        |
+  task 22 |    mHmlllllH                                                           |
+  task 23 |     HH##HHlmHHHHl                                                      |
+  task 24 |     mHH#H#mH##HHmmHH                                                   |
+  task 25 |     mmHHlllm#Hl                                                        |
+  task 26 |     mmHHmlHlm#mHH#                                                     |
+  task 27 |     mHH#HHmH#HHHHl                                                     |
+  task 28 |      H#mH##H#HH#mH#                                                    |
+  task 29 |      mHHlm#HHlH#HH#                                                    |
+  task 30 |      mmmHlmH#HHmHl                                                     |
+  task 31 |      .HHlll#HH#                                                        |
+  task 32 |       HHlmlm##HHlH#                                                    |
+  task 33 |       mH#mHHlH#H##HH                                                   |
+  task 34 |       mHHlHmH#HHl                                                      |
+  task 35 |       mmHHlmllm##                                                      |
+  task 36 |       .mH#H##HH#mHllH#                                                 |
+  task 37 |        mmH#mHHmH##HlmHl                                                |
+  task 38 |        mHHl##HHlH##HH                                                  |
+  task 39 |        ..HH#HH#mH#mH#H                                                 |
+  task 40 |        ..mH#H##HH#HHmHl                                                |
+  task 41 |         ..HHl#HH#HHlm#                                                 |
+  task 42 |         ..mmHHlm#H#HH                                                  |
+  task 43 |         .....HHlm#HHllm#mH#                                            |
+  task 44 |         .....mHHm#HHlm##H#                                             |
+  task 45 |         .....mH##mH#HlmH#                                              |
+  task 46 |          ....mmHHl#H#H###                                              |
+  task 47 |          .....HH#mHHlH#m##ml                                           |
+  task 48 |          .....mH#mHHmHm#H#                                             |
+  task 49 |          .....mHHlml#m#m#                                              |
+  task 50 |           ....mmHHlml#mmmH#                                            |
+  task 51 |           .....HH#mH#HHlH#                                             |
+  task 52 |           .....mH#mH#mHHlmH                                            |
+  task 53 |           .....mH#mmH#HmHlH                                            |
+  task 54 |           .....mHHlm####Hl                                             |
+  task 55 |            ....mHH#H#H####                                             |
+  task 56 |            ......HHl##Hl#H#                                            |
+  task 57 |            ......mHHlll#m#                                             |
+  task 58 |            ......mHHlm#HmHlm#                                          |
+  task 59 |             ......mHHlml#H#                                            |
+  procs   | +++++++++++++++++++++++++++1                                           | (pool=56; '+' means >=10)
+          0s                                                                979.3s
+
+=== 06_tidesand_t0.85 (policy=tidesand, makespan=362.3s, pool=56 cores) ===
+Legend: [.] Queued  [m] LLM wait  [H] PROXY HOLD  [l] Light tool  [#] Heavy CPU burst
+  task  0 |#mlmm##HH#                                                              |
+  task  1 |m#mmlmHHHml                                                             |
+  task  2 |m#mHHmHm#                                                               |
+  task  3 |m#m#mH#mH#                                                              |
+  task  4 |m##m###HHl                                                              |
+  task  5 | mllmlll                                                                |
+  task  6 | m#HlmmH#HHl                                                            |
+  task  7 | ll##m##HH                                                              |
+  task  8 | mlm#HmH#H#                                                             |
+  task  9 | mlmlmll##                                                              |
+  task 10 |  ##lm#HHlH##                                                           |
+  task 11 |  m#mHH#HH#HHHl                                                         |
+  task 12 |  mml#mHlmH##mHH                                                        |
+  task 13 |  m#H#HH#H##HHl                                                         |
+  task 14 |   lll#HHlHH#                                                           |
+  task 15 |   mm#HHH#mHHlmHH                                                       |
+  task 16 |   mmmHlmmmlllm#                                                        |
+  task 17 |   mm#HmHHmmmH##HHl                                                     |
+  task 18 |   mH##HHlH#HHl                                                         |
+  task 19 |    mHHH#mHHmHH                                                         |
+  task 20 |    m#H#mmH#mHHlH##                                                     |
+  task 21 |    mmHlHH#HHmHH#                                                       |
+  task 22 |    mHmlmlmll                                                           |
+  task 23 |     Hm#mHHlHHlHH                                                       |
+  task 24 |     mH##H#mH##HHlmHHl                                                  |
+  task 25 |     mmHHllmm#HHl                                                       |
+  task 26 |     mmHHmlllm#mHH#                                                     |
+  task 27 |     mH#mHHHH#HHlHl                                                     |
+  task 28 |      H#mH#mH#H#mmH#                                                    |
+  task 29 |      mHHlm#HHlH##H#                                                    |
+  task 30 |      mmmHHmlm#HHmHl                                                    |
+  task 31 |      mHHll#HH#                                                         |
+  task 32 |       HHlml###HHmH#                                                    |
+  task 33 |       mH#mHHmH#H##HH                                                   |
+  task 34 |       mHHllml#HHl                                                      |
+  task 35 |       mHHllmllm##                                                      |
+  task 36 |       mmH#H##H##HHlH#                                                  |
+  task 37 |        mHH#mHHmH##HlmHl                                                |
+  task 38 |        mHHl#mHlHH#HH                                                   |
+  task 39 |        mH#mH#mmH#mH#Hl                                                 |
+  task 40 |        mH#H##mH#HHmHH                                                  |
+  task 41 |         HHl#HH#HHlmH#                                                  |
+  task 42 |         mHHllm#HH#HH                                                   |
+  task 43 |         mHHm#mHHlmH#mH#                                                |
+  task 44 |         mHHl#HHlmm##H#                                                 |
+  task 45 |         mHH#mH#HHlmHHH#                                                |
+  task 46 |          mHHl#HH#H#H#                                                  |
+  task 47 |          mH#mmHHmH#mH#mH                                               |
+  task 48 |          mHH#HHlHHmH#H#                                                |
+  task 49 |          .mHHml##mH#HH#                                                |
+  task 50 |           mHHllll#mmmH#                                                |
+  task 51 |           mHH#mH#HHHHm#                                                |
+  task 52 |           mHH#H##mHHHlmH                                               |
+  task 53 |           .mH#mmH#mHlmHll                                              |
+  task 54 |           .mHHl#m#H##HH                                                |
+  task 55 |            mH#HH#H##H#H#                                               |
+  task 56 |            .HHl###HmH##                                                |
+  task 57 |            .mHHlll#mH#                                                 |
+  task 58 |            ..mHHm#HHlHlmm#                                             |
+  task 59 |             ..HHllml#H#                                                |
+  procs   | ++++++++++++++++++++++++18                                             | (pool=56; '+' means >=10)
+          0s                                                                979.3s
+
+Wrote interactive report -> /home/vo43/EcoAI/contention_study/scholar/runs/timeline_499634/report.html
+done

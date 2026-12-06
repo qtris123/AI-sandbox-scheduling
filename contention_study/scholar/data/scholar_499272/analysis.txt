@@ -1,0 +1,37 @@
+== speed_curve
+ block0 k=1: mean 32.194M it/s  x of k=1 1.000  CV 0.12%
+ block1 k=2: mean 32.247M it/s  x of k=1 1.002  CV 0.12%
+ block2 k=4: mean 32.256M it/s  x of k=1 1.002  CV 0.22%
+ block3 k=8: mean 32.209M it/s  x of k=1 1.000  CV 0.14%
+ block4 k=1: mean 32.183M it/s  x of k=1 1.000  CV 0.13%
+ hysteresis (last k=1 / first k=1): 1.000
+ gap 0.0s: 1.001 of k=1
+ gap 10.0s: 1.001 of k=1
+ gap 60.0s: 1.001 of k=1
+ steady k=4: n=31 CV 0.21%  last third/first third 1.001
+== speed_curve_repeat
+ block0 k=1: mean 31.789M it/s  x of k=1 1.000  CV 0.17%
+ block1 k=2: mean 31.872M it/s  x of k=1 1.003  CV 0.14%
+ block2 k=4: mean 31.836M it/s  x of k=1 1.001  CV 0.23%
+ block3 k=8: mean 31.920M it/s  x of k=1 1.004  CV 0.16%
+ block4 k=1: mean 31.870M it/s  x of k=1 1.003  CV 0.16%
+ hysteresis (last k=1 / first k=1): 1.003
+repeat/first k=1: 0.987
+repeat/first k=2: 0.988
+repeat/first k=4: 0.987
+repeat/first k=8: 0.991
+== tool_contention (max-tool secs per config; ratio to alone for same-size tool)
+ alone: {1: 2.664, 2: 2.673, 4: 2.681} CV%: {1: 0.21, 2: 0.13, 4: 0.73}
+ 2          total=2: 2-proc tool 2.673s (1.00x)
+ 1+1+1+1+1+1+1+1 total=8: 1-proc tool 2.707s (1.02x)
+ 2+2+2+2    total=8: 2-proc tool 2.685s (1.00x)
+ 4+1        total=5: 1-proc tool 2.665s (1.00x)  4-proc tool 2.709s (1.01x)
+ 4+4+4      total=12: 4-proc tool 4.104s (1.53x)
+ 4          total=4: 4-proc tool 2.681s (1.00x)
+ 1+1        total=2: 1-proc tool 2.678s (1.01x)
+ 4+4        total=8: 4-proc tool 2.721s (1.01x)
+ 4+2+2      total=8: 2-proc tool 2.673s (1.00x)  4-proc tool 2.690s (1.00x)
+ 2+2        total=4: 2-proc tool 2.686s (1.00x)
+ 1          total=1: 1-proc tool 2.664s (1.00x)
+ 4+4+4+4    total=16: 4-proc tool 5.376s (2.00x)
+ 4+2        total=6: 2-proc tool 2.698s (1.01x)  4-proc tool 2.694s (1.00x)

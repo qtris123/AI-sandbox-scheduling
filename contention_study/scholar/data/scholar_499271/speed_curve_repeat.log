@@ -1,0 +1,12 @@
+{"part": "start", "ks": [1, 2], "reps": 2, "settle": 2.0, "gaps": [0.0, 3.0], "steady": 0, "cpus": [0, 1, 2, 3, 4, 5, 6, 7], "state": "scholar_499271_repeat", "t": 0.0, "wall": "2026-12-04T18:02:55"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 0, "rate": 28427459.754987318, "state": "scholar_499271_repeat", "t": 7.495, "wall": "2026-12-04T18:03:03"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 1, "rate": 28121872.58134406, "state": "scholar_499271_repeat", "t": 8.99, "wall": "2026-12-04T18:03:04"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 0, "rate": 28466566.490248475, "state": "scholar_499271_repeat", "t": 14.47, "wall": "2026-12-04T18:03:10"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 1, "rate": 28110028.231116783, "state": "scholar_499271_repeat", "t": 15.964, "wall": "2026-12-04T18:03:11"}
+{"part": "curve", "block": 2, "last_block": true, "k": 1, "rep": 0, "rate": 28460782.423017055, "state": "scholar_499271_repeat", "t": 21.445, "wall": "2026-12-04T18:03:17"}
+{"part": "curve", "block": 2, "last_block": true, "k": 1, "rep": 1, "rate": 28069569.02097788, "state": "scholar_499271_repeat", "t": 22.941, "wall": "2026-12-04T18:03:18"}
+{"part": "gap", "gap_s": 0.0, "rep": 0, "rate": 28502442.65518233, "state": "scholar_499271_repeat", "t": 26.415, "wall": "2026-12-04T18:03:21"}
+{"part": "gap", "gap_s": 0.0, "rep": 1, "rate": 28502548.074675664, "state": "scholar_499271_repeat", "t": 32.889, "wall": "2026-12-04T18:03:28"}
+{"part": "gap", "gap_s": 3.0, "rep": 0, "rate": 28517276.55406402, "state": "scholar_499271_repeat", "t": 42.362, "wall": "2026-12-04T18:03:37"}
+{"part": "gap", "gap_s": 3.0, "rep": 1, "rate": 28537600.34786326, "state": "scholar_499271_repeat", "t": 51.835, "wall": "2026-12-04T18:03:47"}
+{"part": "end", "state": "scholar_499271_repeat", "t": 56.835, "wall": "2026-12-04T18:03:52"}

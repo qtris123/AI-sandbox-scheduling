@@ -1,0 +1,72 @@
+{"part": "start", "ks": [1, 2, 4, 8], "reps": 6, "settle": 8.0, "gaps": [0.0, 10.0, 60.0], "steady": 300.0, "cpus": [0, 1, 2, 3, 4, 5, 6, 7], "state": "scholar_499272", "t": 0.0, "wall": "2026-12-04T18:04:03"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 0, "rate": 32254313.872995075, "state": "scholar_499272", "t": 37.328, "wall": "2026-12-04T18:04:40"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 1, "rate": 32137445.541553464, "state": "scholar_499272", "t": 38.635, "wall": "2026-12-04T18:04:42"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 2, "rate": 32196100.119789965, "state": "scholar_499272", "t": 39.94, "wall": "2026-12-04T18:04:43"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 3, "rate": 32171911.22375519, "state": "scholar_499272", "t": 41.245, "wall": "2026-12-04T18:04:44"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 4, "rate": 32169054.32250291, "state": "scholar_499272", "t": 42.551, "wall": "2026-12-04T18:04:45"}
+{"part": "curve", "block": 0, "last_block": false, "k": 1, "rep": 5, "rate": 32235714.88319503, "state": "scholar_499272", "t": 43.854, "wall": "2026-12-04T18:04:47"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 0, "rate": 32310760.83659101, "state": "scholar_499272", "t": 73.156, "wall": "2026-12-04T18:05:16"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 1, "rate": 32214513.6592237, "state": "scholar_499272", "t": 74.46, "wall": "2026-12-04T18:05:17"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 2, "rate": 32242170.133926213, "state": "scholar_499272", "t": 75.763, "wall": "2026-12-04T18:05:19"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 3, "rate": 32281225.28717741, "state": "scholar_499272", "t": 77.064, "wall": "2026-12-04T18:05:20"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 4, "rate": 32213619.749127142, "state": "scholar_499272", "t": 78.368, "wall": "2026-12-04T18:05:21"}
+{"part": "curve", "block": 1, "last_block": false, "k": 2, "rep": 5, "rate": 32217752.311229028, "state": "scholar_499272", "t": 79.672, "wall": "2026-12-04T18:05:23"}
+{"part": "curve", "block": 2, "last_block": false, "k": 4, "rep": 0, "rate": 32292761.335195158, "state": "scholar_499272", "t": 108.981, "wall": "2026-12-04T18:05:52"}
+{"part": "curve", "block": 2, "last_block": false, "k": 4, "rep": 1, "rate": 32250367.178830985, "state": "scholar_499272", "t": 110.284, "wall": "2026-12-04T18:05:53"}
+{"part": "curve", "block": 2, "last_block": false, "k": 4, "rep": 2, "rate": 32380555.362586312, "state": "scholar_499272", "t": 111.581, "wall": "2026-12-04T18:05:55"}
+{"part": "curve", "block": 2, "last_block": false, "k": 4, "rep": 3, "rate": 32153752.414400857, "state": "scholar_499272", "t": 112.887, "wall": "2026-12-04T18:05:56"}
+{"part": "curve", "block": 2, "last_block": false, "k": 4, "rep": 4, "rate": 32219710.579661883, "state": "scholar_499272", "t": 114.191, "wall": "2026-12-04T18:05:57"}
+{"part": "curve", "block": 2, "last_block": false, "k": 4, "rep": 5, "rate": 32238142.985043015, "state": "scholar_499272", "t": 115.494, "wall": "2026-12-04T18:05:58"}
+{"part": "curve", "block": 3, "last_block": false, "k": 8, "rep": 0, "rate": 32245361.182036202, "state": "scholar_499272", "t": 144.805, "wall": "2026-12-04T18:06:28"}
+{"part": "curve", "block": 3, "last_block": false, "k": 8, "rep": 1, "rate": 32202124.05827961, "state": "scholar_499272", "t": 146.11, "wall": "2026-12-04T18:06:29"}
+{"part": "curve", "block": 3, "last_block": false, "k": 8, "rep": 2, "rate": 32252371.901902407, "state": "scholar_499272", "t": 147.413, "wall": "2026-12-04T18:06:30"}
+{"part": "curve", "block": 3, "last_block": false, "k": 8, "rep": 3, "rate": 32126629.75930245, "state": "scholar_499272", "t": 148.72, "wall": "2026-12-04T18:06:32"}
+{"part": "curve", "block": 3, "last_block": false, "k": 8, "rep": 4, "rate": 32243120.875367586, "state": "scholar_499272", "t": 150.023, "wall": "2026-12-04T18:06:33"}
+{"part": "curve", "block": 3, "last_block": false, "k": 8, "rep": 5, "rate": 32185222.85709012, "state": "scholar_499272", "t": 151.328, "wall": "2026-12-04T18:06:34"}
+{"part": "curve", "block": 4, "last_block": true, "k": 1, "rep": 0, "rate": 32179459.185068835, "state": "scholar_499272", "t": 180.67, "wall": "2026-12-04T18:07:04"}
+{"part": "curve", "block": 4, "last_block": true, "k": 1, "rep": 1, "rate": 32144988.621945255, "state": "scholar_499272", "t": 181.977, "wall": "2026-12-04T18:07:05"}
+{"part": "curve", "block": 4, "last_block": true, "k": 1, "rep": 2, "rate": 32191215.679621212, "state": "scholar_499272", "t": 183.282, "wall": "2026-12-04T18:07:06"}
+{"part": "curve", "block": 4, "last_block": true, "k": 1, "rep": 3, "rate": 32164226.93551875, "state": "scholar_499272", "t": 184.588, "wall": "2026-12-04T18:07:08"}
+{"part": "curve", "block": 4, "last_block": true, "k": 1, "rep": 4, "rate": 32266740.10686774, "state": "scholar_499272", "t": 185.889, "wall": "2026-12-04T18:07:09"}
+{"part": "curve", "block": 4, "last_block": true, "k": 1, "rep": 5, "rate": 32150768.854767427, "state": "scholar_499272", "t": 187.196, "wall": "2026-12-04T18:07:10"}
+{"part": "gap", "gap_s": 0.0, "rep": 0, "rate": 32318925.851030555, "state": "scholar_499272", "t": 208.496, "wall": "2026-12-04T18:07:31"}
+{"part": "gap", "gap_s": 0.0, "rep": 1, "rate": 32134841.805752836, "state": "scholar_499272", "t": 219.803, "wall": "2026-12-04T18:07:43"}
+{"part": "gap", "gap_s": 0.0, "rep": 2, "rate": 32241656.289391, "state": "scholar_499272", "t": 231.106, "wall": "2026-12-04T18:07:54"}
+{"part": "gap", "gap_s": 10.0, "rep": 0, "rate": 32214216.715363972, "state": "scholar_499272", "t": 252.41, "wall": "2026-12-04T18:08:15"}
+{"part": "gap", "gap_s": 10.0, "rep": 1, "rate": 32216678.265527118, "state": "scholar_499272", "t": 273.714, "wall": "2026-12-04T18:08:37"}
+{"part": "gap", "gap_s": 10.0, "rep": 2, "rate": 32262562.886543375, "state": "scholar_499272", "t": 295.016, "wall": "2026-12-04T18:08:58"}
+{"part": "gap", "gap_s": 60.0, "rep": 0, "rate": 32247898.875448156, "state": "scholar_499272", "t": 366.319, "wall": "2026-12-04T18:10:09"}
+{"part": "gap", "gap_s": 60.0, "rep": 1, "rate": 32258361.203960147, "state": "scholar_499272", "t": 437.622, "wall": "2026-12-04T18:11:21"}
+{"part": "gap", "gap_s": 60.0, "rep": 2, "rate": 32218310.74984549, "state": "scholar_499272", "t": 508.926, "wall": "2026-12-04T18:12:32"}
+{"part": "steady", "k": 4, "rate": 32211592.127549935, "state": "scholar_499272", "t": 527.302, "wall": "2026-12-04T18:12:50"}
+{"part": "steady", "k": 4, "rate": 32145263.949747145, "state": "scholar_499272", "t": 537.076, "wall": "2026-12-04T18:13:00"}
+{"part": "steady", "k": 4, "rate": 32247758.050464448, "state": "scholar_499272", "t": 546.848, "wall": "2026-12-04T18:13:10"}
+{"part": "steady", "k": 4, "rate": 32136971.734637234, "state": "scholar_499272", "t": 556.622, "wall": "2026-12-04T18:13:20"}
+{"part": "steady", "k": 4, "rate": 32087216.29293321, "state": "scholar_499272", "t": 566.396, "wall": "2026-12-04T18:13:29"}
+{"part": "steady", "k": 4, "rate": 32140841.185849417, "state": "scholar_499272", "t": 576.169, "wall": "2026-12-04T18:13:39"}
+{"part": "steady", "k": 4, "rate": 32226209.6758587, "state": "scholar_499272", "t": 585.942, "wall": "2026-12-04T18:13:49"}
+{"part": "steady", "k": 4, "rate": 32225552.47338232, "state": "scholar_499272", "t": 595.715, "wall": "2026-12-04T18:13:59"}
+{"part": "steady", "k": 4, "rate": 32306901.867767986, "state": "scholar_499272", "t": 605.486, "wall": "2026-12-04T18:14:08"}
+{"part": "steady", "k": 4, "rate": 32192486.76254103, "state": "scholar_499272", "t": 615.259, "wall": "2026-12-04T18:14:18"}
+{"part": "steady", "k": 4, "rate": 32161678.912028987, "state": "scholar_499272", "t": 625.032, "wall": "2026-12-04T18:14:28"}
+{"part": "steady", "k": 4, "rate": 32192118.187912133, "state": "scholar_499272", "t": 634.805, "wall": "2026-12-04T18:14:38"}
+{"part": "steady", "k": 4, "rate": 32263930.930583503, "state": "scholar_499272", "t": 644.578, "wall": "2026-12-04T18:14:48"}
+{"part": "steady", "k": 4, "rate": 32141075.576145202, "state": "scholar_499272", "t": 654.351, "wall": "2026-12-04T18:14:57"}
+{"part": "steady", "k": 4, "rate": 32319951.302128892, "state": "scholar_499272", "t": 664.123, "wall": "2026-12-04T18:15:07"}
+{"part": "steady", "k": 4, "rate": 32207200.2427709, "state": "scholar_499272", "t": 673.895, "wall": "2026-12-04T18:15:17"}
+{"part": "steady", "k": 4, "rate": 32259905.665358774, "state": "scholar_499272", "t": 683.668, "wall": "2026-12-04T18:15:27"}
+{"part": "steady", "k": 4, "rate": 32314356.574786797, "state": "scholar_499272", "t": 693.439, "wall": "2026-12-04T18:15:36"}
+{"part": "steady", "k": 4, "rate": 32311580.19440179, "state": "scholar_499272", "t": 703.211, "wall": "2026-12-04T18:15:46"}
+{"part": "steady", "k": 4, "rate": 32134187.563224293, "state": "scholar_499272", "t": 712.984, "wall": "2026-12-04T18:15:56"}
+{"part": "steady", "k": 4, "rate": 32198927.382712997, "state": "scholar_499272", "t": 722.757, "wall": "2026-12-04T18:16:06"}
+{"part": "steady", "k": 4, "rate": 32255486.50664871, "state": "scholar_499272", "t": 732.53, "wall": "2026-12-04T18:16:15"}
+{"part": "steady", "k": 4, "rate": 32302808.33465582, "state": "scholar_499272", "t": 742.301, "wall": "2026-12-04T18:16:25"}
+{"part": "steady", "k": 4, "rate": 32297946.8250676, "state": "scholar_499272", "t": 752.073, "wall": "2026-12-04T18:16:35"}
+{"part": "steady", "k": 4, "rate": 32205139.437262002, "state": "scholar_499272", "t": 761.846, "wall": "2026-12-04T18:16:45"}
+{"part": "steady", "k": 4, "rate": 32206827.265727714, "state": "scholar_499272", "t": 771.619, "wall": "2026-12-04T18:16:55"}
+{"part": "steady", "k": 4, "rate": 32295582.449643794, "state": "scholar_499272", "t": 781.39, "wall": "2026-12-04T18:17:04"}
+{"part": "steady", "k": 4, "rate": 32148842.053329017, "state": "scholar_499272", "t": 791.164, "wall": "2026-12-04T18:17:14"}
+{"part": "steady", "k": 4, "rate": 32326347.330267444, "state": "scholar_499272", "t": 800.935, "wall": "2026-12-04T18:17:24"}
+{"part": "steady", "k": 4, "rate": 32122363.417905424, "state": "scholar_499272", "t": 810.709, "wall": "2026-12-04T18:17:34"}
+{"part": "steady", "k": 4, "rate": 32223395.354755245, "state": "scholar_499272", "t": 820.482, "wall": "2026-12-04T18:17:43"}
+{"part": "end", "state": "scholar_499272", "t": 849.888, "wall": "2026-12-04T18:18:13"}

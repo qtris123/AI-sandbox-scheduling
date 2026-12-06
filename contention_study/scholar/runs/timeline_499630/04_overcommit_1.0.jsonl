@@ -1,0 +1,33 @@
+{"part": "call", "agent": 0, "call": 0, "limit": 8, "procs": 8, "exec_s": 1.8743053078651428, "held_s": 0.0, "t_end": 3.235279601998627, "alone_s": 0.818088870967742}
+{"part": "call", "agent": 1, "call": 0, "limit": 8, "procs": 8, "exec_s": 0.990671734791249, "held_s": 0.0, "t_end": 5.3329456159844995, "alone_s": 0.39404667741935484}
+{"part": "call", "agent": 0, "call": 1, "limit": 8, "procs": 1, "exec_s": 1.2867336757481098, "held_s": 0.0, "t_end": 7.8685306292027235, "alone_s": 0.6089425806451613}
+{"part": "call", "agent": 1, "call": 1, "limit": 8, "procs": 8, "exec_s": 1.3419654560275376, "held_s": 0.0, "t_end": 7.99716743035242, "alone_s": 0.5571910967741935}
+{"part": "call", "agent": 2, "call": 0, "limit": 8, "procs": 1, "exec_s": 0.7348103541880846, "held_s": 0.0, "t_end": 8.110392065253109, "alone_s": 0.3604810322580645}
+{"part": "call", "agent": 2, "call": 1, "limit": 8, "procs": 8, "exec_s": 0.48389800311997533, "held_s": 0.0, "t_end": 10.665282475296408, "alone_s": 0.2091901935483871}
+{"part": "call", "agent": 3, "call": 0, "limit": 8, "procs": 1, "exec_s": 1.1238436456769705, "held_s": 0.0, "t_end": 11.947914488147944, "alone_s": 0.5119816774193549}
+{"part": "call", "agent": 0, "call": 2, "limit": 8, "procs": 8, "exec_s": 0.8865882237441838, "held_s": 0.0, "t_end": 12.364913566038013, "alone_s": 0.35712374193548385}
+{"part": "sandbox", "agent": 0, "life_s": 12.36375257698819}
+{"part": "call", "agent": 1, "call": 2, "limit": 8, "procs": 8, "exec_s": 2.1384207610972226, "held_s": 0.0, "t_end": 13.004573069047183, "alone_s": 0.8462858064516129}
+{"part": "sandbox", "agent": 1, "life_s": 10.002411871217191}
+{"part": "call", "agent": 2, "call": 2, "limit": 8, "procs": 1, "exec_s": 1.6686539291404188, "held_s": 0.0, "t_end": 14.187845949083567, "alone_s": 0.7671136774193549}
+{"part": "sandbox", "agent": 2, "life_s": 8.185203855857253}
+{"part": "call", "agent": 4, "call": 0, "limit": 8, "procs": 1, "exec_s": 1.22669808100909, "held_s": 0.0, "t_end": 14.501438041217625, "alone_s": 0.5518675161290323}
+{"part": "call", "agent": 3, "call": 1, "limit": 8, "procs": 8, "exec_s": 1.268966390285641, "held_s": 0.0, "t_end": 15.231892322190106, "alone_s": 0.5556041612903225}
+{"part": "call", "agent": 3, "call": 2, "limit": 8, "procs": 1, "exec_s": 1.5181051674298942, "held_s": 0.0, "t_end": 17.906601439230144, "alone_s": 0.7483189032258064}
+{"part": "sandbox", "agent": 3, "life_s": 8.903075553942472}
+{"part": "call", "agent": 5, "call": 0, "limit": 8, "procs": 8, "exec_s": 1.3091533249244094, "held_s": 0.0, "t_end": 18.321482232306153, "alone_s": 0.5363236451612903}
+{"part": "call", "agent": 4, "call": 1, "limit": 8, "procs": 1, "exec_s": 2.632864415179938, "held_s": 0.0, "t_end": 18.449467005208135, "alone_s": 1.187143}
+{"part": "call", "agent": 6, "call": 0, "limit": 8, "procs": 1, "exec_s": 1.0753719261847436, "held_s": 0.0, "t_end": 20.675106570124626, "alone_s": 0.4458013548387097}
+{"part": "call", "agent": 5, "call": 1, "limit": 8, "procs": 8, "exec_s": 1.0594359072856605, "held_s": 0.0, "t_end": 21.80960915237665, "alone_s": 0.399054064516129}
+{"part": "call", "agent": 4, "call": 2, "limit": 8, "procs": 8, "exec_s": 1.3137113680131733, "held_s": 0.0, "t_end": 21.870458824094385, "alone_s": 0.5309346451612903}
+{"part": "sandbox", "agent": 4, "life_s": 9.86637404607609}
+{"part": "call", "agent": 6, "call": 1, "limit": 8, "procs": 8, "exec_s": 0.7206505676731467, "held_s": 0.0, "t_end": 22.520677824970335, "alone_s": 0.29128603225806454}
+{"part": "call", "agent": 7, "call": 0, "limit": 8, "procs": 1, "exec_s": 1.0231185271404684, "held_s": 0.0, "t_end": 23.53299059998244, "alone_s": 0.5044077419354839}
+{"part": "call", "agent": 6, "call": 2, "limit": 8, "procs": 8, "exec_s": 0.7276768353767693, "held_s": 0.0, "t_end": 25.18096425011754, "alone_s": 0.29345809677419354}
+{"part": "sandbox", "agent": 6, "life_s": 7.175936016254127}
+{"part": "call", "agent": 5, "call": 2, "limit": 8, "procs": 1, "exec_s": 0.3888888699002564, "held_s": 0.0, "t_end": 25.58823536708951, "alone_s": 0.17304248387096774}
+{"part": "sandbox", "agent": 5, "life_s": 10.583679587114602}
+{"part": "call", "agent": 7, "call": 1, "limit": 8, "procs": 8, "exec_s": 1.4566600853577256, "held_s": 0.0, "t_end": 28.300031304359436, "alone_s": 0.5979021612903226}
+{"part": "call", "agent": 7, "call": 2, "limit": 8, "procs": 1, "exec_s": 1.5499755120836198, "held_s": 0.0, "t_end": 33.323973760940135, "alone_s": 0.7630819677419355}
+{"part": "sandbox", "agent": 7, "life_s": 12.318112812004983}
+{"part": "summary", "policy": "overcommit", "theta": 1.0, "wall_s": 33.3243121993728, "t80_s": 23.53298674337566, "throughput_per_hr": 2937.1537388664324, "calls": 24, "pool_cores": 56}

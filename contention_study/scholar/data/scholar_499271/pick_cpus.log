@@ -1,0 +1,1 @@
+allowed CPUs: 128; sockets: [0, 1]; cores per socket: {0: 64, 1: 64}; threads per core: 1; using socket 0
