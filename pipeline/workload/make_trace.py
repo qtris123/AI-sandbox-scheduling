@@ -59,6 +59,22 @@ PRESETS = {
         "burst_choices": [1, 2, 4, 8],
         "burst_weights": [0.2, 0.3, 0.3, 0.2],
     },
+    # Contended preset sized for a 4 h Slurm cap (see preview_load.py).
+    "scholar_contended": {
+        "tasks": 80,
+        "pool_cores": 56,
+        "limit_cpus": 8,
+        "memory": "1Gi",
+        "arrival_s": 6.0,
+        "turns": (8, 12),
+        "p_heavy": 0.55,
+        "llm_median": 6.0,
+        "ref_median": 7.0,
+        "min_ref": 3.5,
+        "max_ref": 14.0,
+        "burst_choices": [2, 4, 6, 8],
+        "burst_weights": [0.15, 0.3, 0.25, 0.3],
+    },
 }
 
 
@@ -90,7 +106,7 @@ def build_trace(
                 else:
                     procs = max(1, min(limit, d_typ + rng.choice([-1, 1])))
                 ref = round(
-                    min(20.0, max(cfg["min_ref"], rng.lognormvariate(math.log(cfg["ref_median"]), 0.5))),
+                    min(cfg.get("max_ref", 20.0), max(cfg["min_ref"], rng.lognormvariate(math.log(cfg["ref_median"]), 0.5))),
                     2,
                 )
                 iters = int(ref * host_ips)

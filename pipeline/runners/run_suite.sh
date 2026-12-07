@@ -189,6 +189,10 @@ GEN_ARGS=(--preset "$PRESET" --seed "$SEED" --kind "$KIND" --mem-mb "$MEM_MB" --
 python3 "$REPO_ROOT/pipeline/workload/make_trace.py" "${GEN_ARGS[@]}"
 
 RUN_IDX=0
+# Incremental scoring so a Slurm kill still leaves results (needs >=1 speed0 ref).
+partial_analysis() {
+  python3 "$REPO_ROOT/analysis/analyze.py" --session "$SESS_DIR" > "$SESS_DIR/summary.partial.txt" 2>&1 || true
+}
 run_one() {
   local slug="$1" label="$2" policy="$3" opts_csv="$4" scale="$5"
   RUN_IDX=$((RUN_IDX + 1))
@@ -205,9 +209,12 @@ run_one() {
   fi
 
   start_daemon "$policy" "$opts_csv" "$run_dir"
+  # Non-fatal: one failed run must not discard the rest of a 4 h allocation.
   python3 "$REPO_ROOT/pipeline/driver.py" \
     --trace "$TRACE" --out "$run_dir" --label "$label" \
-    --policy-opts "$opts_csv" --time-scale "$scale" --proxy-url "$PROXY_URL"
+    --policy-opts "$opts_csv" --time-scale "$scale" --proxy-url "$PROXY_URL" \
+    || echo "WARNING: run $idx ($label) failed; continuing" >&2
+  partial_analysis
 
   if [ "$MODE" = "containerd" ] && [ -r "$DAEMON_LOG" ]; then
     tail -c +"$((log_off + 1))" "$DAEMON_LOG" > "$run_dir/tideletd.log" || true
@@ -227,14 +234,18 @@ if [ "$SMOKE" -eq 1 ]; then
   run_one "overcommit_0.8"     "overcommit (thr=0.8)"    "overcommit" "threshold=0.8"                         "1.0"
   run_one "tidesand_t0.7"      "tidesand (target=0.7)"   "tidesand"   "mechanisms=defer,bandwidth=0,target=0.7" "1.0"
 else
-  for r in $(seq 1 "$N_STRICT_LIVE"); do
-    run_one "strict_r${r}" "strict #${r}" "strict" "" "1.0"
+  # Priority order: one of each headline policy first, extra repeats last.
+  run_one "strict_r1" "strict #1" "strict" "" "1.0"
+  run_one "tidesand_t0.7" "tidesand (target=0.7)" "tidesand" "mechanisms=defer,bandwidth=0,target=0.7" "1.0"
+  run_one "overcommit_0.8" "overcommit (thr=0.8)" "overcommit" "threshold=0.8" "1.0"
+  for tg in 0.55 0.85; do
+    run_one "tidesand_t${tg}" "tidesand (target=${tg})" "tidesand" "mechanisms=defer,bandwidth=0,target=${tg}" "1.0"
   done
-  for th in 0.6 0.8 1.0; do
+  for th in 0.6 1.0; do
     run_one "overcommit_${th}" "overcommit (thr=${th})" "overcommit" "threshold=${th}" "1.0"
   done
-  for tg in 0.55 0.7 0.85; do
-    run_one "tidesand_t${tg}" "tidesand (target=${tg})" "tidesand" "mechanisms=defer,bandwidth=0,target=${tg}" "1.0"
+  for r in $(seq 2 "$N_STRICT_LIVE"); do
+    run_one "strict_r${r}" "strict #${r}" "strict" "" "1.0"
   done
 fi
 
