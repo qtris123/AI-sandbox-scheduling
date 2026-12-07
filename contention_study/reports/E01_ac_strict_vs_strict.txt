@@ -1,0 +1,18 @@
+strict-vs-strict: the LAST 5 pinned runs of each tool scored against the slowest of its FIRST 5 (the paper's 'slowest of five strict replays')
+tool           mean s   ref5  @10%  @20%  @50% worst/ref5
+alu-1p           3.97   4.21   1.0   1.0   1.0       0.97
+sort-1p          1.30   1.34   0.8   0.8   1.0       1.25
+gzip-1p          1.67   1.71   0.8   0.8   1.0       1.21
+membw-1p         2.09   2.45   1.0   1.0   1.0       0.90
+gcc-j1           6.09   6.20   1.0   1.0   1.0       1.05
+alu-1p-long     14.41  14.85   1.0   1.0   1.0       1.07
+alu-2p           4.82   5.12   1.0   1.0   1.0       0.98
+cache-1p         3.71   3.80   1.0   1.0   1.0       1.06
+alu-4p           5.36   5.44   1.0   1.0   1.0       0.99
+alu-1p-short     1.52   1.63   1.0   1.0   1.0       1.06
+gcc-j4           1.94   2.04   0.8   1.0   1.0       1.14
+membw-4p         7.21   7.32   1.0   1.0   1.0       1.07
+
+pooled over 12 tools x 5 runs: fidelity@10% = 0.95, @20% = 0.97, @50% = 1.00
+tools under 2.5 s alone (5): @10% 0.88   tools 2.5 s or longer (7): @10% 1.00
+tools whose slowest pinned run came in the last two rounds (8 or 9): 8 of 12

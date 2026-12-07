@@ -1,0 +1,7 @@
+# Windows performance-counter probe, 2026-12-04, laptop ON BATTERY (30%, discharging), Balanced plan, WSL idle. Busy = PowerShell busy-loop jobs.
+# actual_mhz = mean of the 'Actual Frequency' counter over the steady samples; flags = 'Performance Limit Flags'; temp_c = thermal zone minus 273.15.
+busy_threads,samples,actual_mhz,flags,temp_c
+0,3,2551,0,58
+1,5,3383,0,70
+8,7,1892,1,65
+16,7,1895,1,70

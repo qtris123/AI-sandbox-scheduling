@@ -1,0 +1,63 @@
+pool [0, 2, 4, 6, 8, 10, 12, 14] (16 vCPUs); 120 pinned and 60 unpinned strict runs
+
+STRICT, PINNED (each tool alone on the 8-vCPU pool), seconds
+tool          procs  n   mean    sd   CV% CVadj%  ideal    max   ref5 ref5/ideal max/min  profile
+alu-1p            1 10   3.97  0.15   3.9    6.7   3.64   4.21   4.21       1.16    1.16  cpu-alu
+sort-1p           1 10   1.30  0.15  11.2   10.1   1.16   1.68   1.34       1.16    1.45  memory+cpu, real
+gzip-1p           1 10   1.67  0.17   9.9    9.5   1.53   2.08   1.71       1.12    1.36  cpu+memory, real
+membw-1p          1 10   2.09  0.15   7.4    9.8   1.87   2.45   2.45       1.31    1.31  memory-bandwidth
+gcc-j1            1 10   6.09  0.19   3.2    7.5   5.84   6.50   6.20       1.06    1.11  cpu+memory, real
+alu-1p-long       1 10  14.41  0.73   5.1    7.7  13.74  15.92  14.85       1.08    1.16  cpu-alu
+alu-2p            2 10   4.82  0.21   4.4    5.9   4.47   5.12   5.12       1.15    1.15  cpu-alu
+cache-1p          1 10   3.71  0.17   4.6    7.3   3.43   4.04   3.80       1.11    1.18  cache
+alu-4p            4 10   5.36  0.07   1.4    6.1   5.17   5.44   5.44       1.05    1.05  cpu-alu
+alu-1p-short      1 10   1.52  0.10   6.4    9.1   1.38   1.72   1.63       1.18    1.25  cpu-alu
+gcc-j4            4 10   1.94  0.14   7.3    6.7   1.79   2.32   2.04       1.14    1.30  cpu+memory, real
+membw-4p          4 10   7.21  0.35   4.9    6.7   6.48   7.84   7.32       1.13    1.21  memory-bandwidth
+
+median CV across tools: raw 5.0%, after removing the machine's drift (probe) 7.4%
+
+run sequence per tool (pinned, in round order), seconds:
+  alu-1p          4.00   4.08   4.09   3.98   4.21   3.84   3.64   3.84   4.07   3.98
+  sort-1p         1.24   1.33   1.22   1.19   1.34   1.16   1.23   1.25   1.68   1.41
+  gzip-1p         1.61   1.56   1.54   1.63   1.71   1.57   1.53   1.59   2.08   1.86
+  membw-1p        1.99   2.15   2.45   1.98   2.05   1.87   2.22   1.98   2.10   2.06
+  gcc-j1          6.11   6.20   6.18   5.86   6.14   5.98   5.90   5.84   6.22   6.50
+  alu-1p-long    14.07  13.75  14.43  13.74  14.85  14.06  13.79  13.99  15.48  15.92
+  alu-2p          4.47   4.54   5.12   4.86   5.01   4.74   4.69   4.69   5.01   5.04
+  cache-1p        3.73   3.80   3.80   3.43   3.55   3.66   3.87   3.62   4.04   3.54
+  alu-4p          5.34   5.40   5.30   5.44   5.42   5.38   5.37   5.17   5.39   5.35
+  alu-1p-short    1.49   1.63   1.40   1.47   1.56   1.48   1.38   1.51   1.54   1.72
+  gcc-j4          1.91   1.89   2.04   1.96   1.89   1.83   1.79   1.94   2.32   1.89
+  membw-4p        7.11   7.20   7.04   6.94   7.32   7.49   7.15   6.48   7.84   7.52
+
+drift probe (1 process, 42 M iterations, pinned rounds): mean 1.940 s, CV 6.1%, first third 1.866, last third 1.968 (1.05x); values [1.69, 1.97, 1.94, 2.0, 2.0, 2.05, 1.85, 1.93, 2.14, 1.83]
+
+PINNED vs UNPINNED (mean seconds; ratio unpinned / pinned; CV of the unpinned runs)
+tool            pinned unpinned  ratio CV unp %
+alu-1p            3.97     3.97   1.00      2.3
+sort-1p           1.30     1.29   0.99      6.4
+gzip-1p           1.67     1.64   0.98      6.2
+membw-1p          2.09     2.04   0.98      3.8
+gcc-j1            6.09     6.18   1.01      2.8
+alu-1p-long      14.41    14.24   0.99      2.2
+alu-2p            4.82     4.65   0.97      4.1
+cache-1p          3.71     3.63   0.98      5.1
+alu-4p            5.36     5.47   1.02      1.8
+alu-1p-short      1.52     1.60   1.06     14.1
+gcc-j4            1.94     1.98   1.02      1.3
+membw-4p          7.21     7.08   0.98      3.6
+
+IDLE GAP before alu-1p (primed by a 1.3 s burn, then idle), seconds
+ idle s  n   mean    sd    min    max  vs 0 s
+      0  6   3.93  0.24   3.68   4.38    1.00
+     10  6   3.80  0.13   3.56   3.92    0.97
+     45  6   3.87  0.19   3.68   4.26    0.99
+
+own-parallelism effect on the strict time (same work per process):
+  alu-2p / alu-1p: 1.21x 
+  alu-4p / alu-1p: 1.35x 
+  membw-4p / membw-1p: 3.46x 
+  gcc-j4 / gcc-j1: 0.32x (the 4-process make does the same total work, so a faster time is the point)
+
+wrote ../../reports/E01_tools_ac.png

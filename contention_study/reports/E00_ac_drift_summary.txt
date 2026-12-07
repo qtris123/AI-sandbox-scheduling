@@ -1,0 +1,23 @@
+phase A, one busy core (n=10): mean 27.29 M it/s, CV 4.3%, min 25.64, max 28.69, first/last probe 25.98/28.31
+
+phase B, 8 busy cores, mean per-core rate by 20 s window (ratio to one busy core):
+     0-20  s   15.23 M it/s    0.56x
+    20-40  s   14.55 M it/s    0.53x
+    40-60  s   15.38 M it/s    0.56x
+    60-80  s   14.64 M it/s    0.54x
+    80-100 s   15.08 M it/s    0.55x
+   100-120 s   14.20 M it/s    0.52x
+   120-140 s   14.31 M it/s    0.52x
+   140-160 s   14.49 M it/s    0.53x
+   160-180 s   14.45 M it/s    0.53x
+   180-200 s   14.17 M it/s    0.52x
+   200-220 s   14.37 M it/s    0.53x
+   220-240 s   14.71 M it/s    0.54x
+
+all-core speed vs one core (start of load): 0.56x  ->  per-core runtime 1.79x longer
+throttling during sustained load (last window vs first): 0.97x
+per-vCPU mean rate under load: min 14.29, max 14.93 M it/s (1.04x spread)
+
+phase C, recovery probes: first 0.93x, last 0.95x of phase A mean; all: [0.93, 0.97, 0.99, 0.92, 0.92, 0.91, 0.93, 0.95]
+
+wrote ../../reports/E00_drift_ac.png

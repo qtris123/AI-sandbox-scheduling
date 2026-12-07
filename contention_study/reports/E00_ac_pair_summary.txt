@@ -1,0 +1,21 @@
+16 vCPUs, 789 measurements
+
+alone, per vCPU (median s; how much slower than the median vCPU):
+  0:1.697(1.00)  1:1.736(1.03)  2:1.715(1.02)  3:1.559(0.92)  4:1.553(0.92)  5:1.745(1.03)  6:1.713(1.01)  7:1.613(0.95)  8:1.698(1.00)  9:1.682(1.00)  10:1.756(1.04)  11:1.661(0.98)  12:1.609(0.95)  13:1.559(0.92)  14:1.733(1.03)  15:1.673(0.99)
+
+drift probe on vCPU 0 (same work every 20 runs): n=21, first third 1.662s, last third 1.706s (1.03x), min 1.551, max 1.937
+
+symmetrised slowdown by pair class:
+  class                            pairs   mean    min    max
+  guest SMT siblings (2k, 2k+1)        8   1.22   1.08   1.34
+  even-even                           28   1.19   1.08   1.40
+  odd-odd                             28   1.23   1.13   1.57
+  even-odd, not siblings              56   1.20   1.10   1.31
+
+strongest interference (pair: slowdown):  7-15: 1.57,  4-12: 1.40,  8-12: 1.34,  8-9: 1.34,  3-13: 1.32,  4-13: 1.31,  3-4: 1.31,  7-11: 1.31,  13-15: 1.30,  1-11: 1.30,  11-15: 1.29,  2-7: 1.29
+
+even-even pairs above 1.15x: 18:  4-12 (1.40), 8-12 (1.34), 8-10 (1.28), 2-4 (1.27), 0-4 (1.25), 4-8 (1.24), 2-14 (1.23), 6-12 (1.22), 4-6 (1.22), 0-12 (1.21), 2-8 (1.19), 0-8 (1.19), 4-10 (1.19), 2-12 (1.19), 10-14 (1.18), 4-14 (1.16), 2-10 (1.16), 6-14 (1.15)
+
+reading: some even-even pairs interfere strongly: the guest's map does not match where vCPUs really run, so 'eight independent cores' does not hold for this pool.
+
+wrote ../../reports/E00_pair_matrix_ac.png
