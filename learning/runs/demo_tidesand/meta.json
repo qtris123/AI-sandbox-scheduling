@@ -1,0 +1,8 @@
+{
+  "policy": "tidesand",
+  "pool_cpus": 8.0,
+  "tasks": 5,
+  "cpus_per_task": 4,
+  "t0": 17685.65246844,
+  "makespan_s": 36.66596967499936
+}

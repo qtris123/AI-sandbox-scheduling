@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-12-06T22:25:46.778149+00:00",
+  "label": "tidesand (mechanisms=defer,bandwidth=0,target=0.55)",
+  "policy": "tidesand",
+  "policy_opts": "mechanisms=defer,bandwidth=0,target=0.55",
+  "pool_cpus": 8.0,
+  "pool_mem_mb": 5120.0,
+  "tasks": 5,
+  "arrival_s": 1.0,
+  "cpus_per_task": 4,
+  "memory_limit": "256Mi",
+  "iters": 55000000,
+  "work_mem_mb": 0,
+  "t0": 6300.901563334,
+  "makespan_s": 65.58531065700026
+}

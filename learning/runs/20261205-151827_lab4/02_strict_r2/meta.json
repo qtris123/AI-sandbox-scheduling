@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-12-05T20:19:42.874987+00:00",
+  "label": "strict #2",
+  "policy": "strict",
+  "policy_opts": "",
+  "pool_cpus": 8.0,
+  "pool_mem_mb": 5120.0,
+  "tasks": 5,
+  "arrival_s": 1.0,
+  "cpus_per_task": 4,
+  "memory_limit": "256Mi",
+  "iters": 55000000,
+  "work_mem_mb": 0,
+  "t0": 19733.919588866,
+  "makespan_s": 72.16266112000085
+}

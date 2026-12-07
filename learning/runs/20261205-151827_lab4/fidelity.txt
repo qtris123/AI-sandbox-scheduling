@@ -1,0 +1,22 @@
+Counted heavy calls (ref >= 1.0s): 10
+
+=== Noise Floor (strict vs strict, Goodput tol=20%) ===
+Run                Policy     Time(s)   Tput/h   Good/h  Fid10%  Fid20%  Fid50%  SlowAvg  HoldAvg  HoldMax
+----------------------------------------------------------------------------------------------------------
+01_strict_r1       strict        72.3    248.9    248.9    0.80    1.00    1.00     1.00     0.01     0.05
+02_strict_r2       strict        72.2    249.4    199.5    0.70    0.80    1.00     1.02     0.01     0.05
+
+=== Policy Comparison (Goodput tol=20%) ===
+Run                Policy     Time(s)   Tput/h   Good/h  Fid10%  Fid20%  Fid50%  SlowAvg  HoldAvg  HoldMax
+----------------------------------------------------------------------------------------------------------
+01_strict_r1       strict        72.3    248.9    248.9    1.00    1.00    1.00     0.94     0.01     0.05
+02_strict_r2       strict        72.2    249.4    249.4    1.00    1.00    1.00     0.96     0.01     0.05
+03_overcommit_thr0.8 overcommit    34.7    518.6      0.0    0.10    0.10    0.40     1.51     0.01     0.02
+04_tidesand_target0.7 tidesand      57.8    311.4    311.4    1.00    1.00    1.00     0.91     4.39    30.34
+05_tidesand_mechanisms_defer_bandwidth_0_target_0.55 tidesand      69.8    258.0    258.0    1.00    1.00    1.00     0.73     6.11    34.81
+06_tidesand_mechanisms_defer_bandwidth_0_target_0.85 tidesand      51.5    349.4    349.4    1.00    1.00    1.00     0.72     3.76    25.76
+07_tidesand_mechanisms_defer_bandwidth_0_target_0.55 tidesand      65.6    274.5    274.5    1.00    1.00    1.00     0.66     6.42    33.12
+08_tidesand_mechanisms_defer_bandwidth_0_target_0.85 tidesand      51.5    349.7    349.7    1.00    1.00    1.00     0.68     3.78    25.78
+09_tidesand_mechanisms_defer_bandwidth_0_target_0.55 tidesand      68.7    262.0    262.0    1.00    1.00    1.00     0.68     6.17    35.38
+10_tidesand_mechanisms_defer_bandwidth_0_target_0.85 tidesand      53.5    336.2    336.2    1.00    1.00    1.00     0.77     3.80    26.77
+11_tidesand_mechanisms_defer_bandwidth_0_target_1.0 tidesand      55.6    323.5    323.5    1.00    1.00    1.00     0.67     4.00    29.75
