@@ -1,0 +1,9 @@
+# Copy to C:\Users\<you>\.wslconfig, then run `wsl --shutdown` in Windows and reopen Ubuntu.
+# Defaults for this laptop (15.4 GiB RAM): WSL gets half, about 7.7 GiB, and 2 GiB of swap.
+[wsl2]
+# Leaves about 5 GB for Windows. Lower it if Windows gets sluggish; the pool below needs at least 8.
+memory=10GB
+# All 16 hardware threads (8 cores with SMT). Pin the sandbox pool to one thread per core, see setup/README.md.
+processors=16
+# Swap lives in a file on the Windows disk. 4 GB is enough to watch swapping without wearing the SSD.
+swap=4GB
