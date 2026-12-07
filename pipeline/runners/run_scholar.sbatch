@@ -2,7 +2,7 @@
 #SBATCH --job-name=tide-unified
 #SBATCH --nodes=1
 #SBATCH --exclusive
-#SBATCH --time=02:00:00
+#SBATCH --time=04:00:00
 #SBATCH --output=unified_%j.out
 #SBATCH -A scholar
 #SBATCH -p cpu
@@ -19,7 +19,7 @@ fi
 cd "$REPO_ROOT"
 export PATH="/usr/local/go/bin:$HOME/go/bin:$HOME/.local/go/bin:$PATH"
 
-PRESET="${PRESET:-scholar_56c}"
+PRESET="${PRESET:-scholar_contended}"
 CPUSET="${CPUSET:-0-27,64-91}"
 KIND="${KIND:-cpu}"
 MEM_MB="${MEM_MB:-0}"
