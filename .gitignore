@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archives & build outputs
+*.tar
+*.tar.gz
+!learning/tidesand_lab_pack.tar.gz
+*.zip
+tidelet/bin/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
