@@ -9,6 +9,7 @@ __pycache__/
 !learning/tidesand_lab_pack.tar.gz
 *.zip
 tidelet/bin/
+runs/
 
 # OS / Editor
 .DS_Store
