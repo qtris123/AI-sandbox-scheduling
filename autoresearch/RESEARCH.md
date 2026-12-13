@@ -1,6 +1,5 @@
 # RESEARCH (you own this file; agents never edit it)
 
-**DRAFT.** Written by Claude on 2026-12-11 from `docs/report/Dec 7/ver2/progress_report_dec7.md`, `docs/CLAUDE.md` and the code. It records what the project currently *believes*, not what is true. Confirm or correct each belief (`[x]` when it matches your understanding), then remove this banner.
 
 ## 1. Direction and open questions
 Understand when sandbox scheduling for LLM agents matters by measuring real agent resource behaviour, then use it to test TideSand's `defer` policy against `strict` and `overcommit` on realistic workloads.
@@ -10,11 +9,11 @@ Understand when sandbox scheduling for LLM agents matters by measuring real agen
 - **Q4 When it matters.** At matched offered load with measured burst distributions, when does TideSand beat overcommit?
 
 Non-goals: modifying tidelet; new scheduling algorithms; swapping, rollback or bandwidth gating (until approved).
-Constraints: no sudo; $20 budget per autoresearch session (see `SKILL.md`); laptop = 8 cores under WSL2 (per-core speed falls with load); Scholar = shared nodes unless an exclusive one is approved.
+Constraints: no sudo; $20 budget per autoresearch session (see `.claude/skills/governed-autoresearch/SKILL.md`); laptop = 8 cores under WSL2 (per-core speed falls with load); Scholar = shared nodes unless an exclusive one is approved.
 Ideas not adopted yet: joint KV-cache and sandbox scheduling using expected hold time; content-aware burst prediction; a latency-aware objective.
 
 ## 2. Frozen
-Everything outside `autoresearch/`. In particular `tidelet/` (submodule at 25353da: policies, manager, llmproxy), `analysis/analyze.py` (metric definitions) and `pipeline/` (traces, driver, runners, the rootless runtime). New work goes in new files under `autoresearch/`. The check is in `SKILL.md`.
+Everything outside `autoresearch/`. In particular `tidelet/` (submodule at 25353da: policies, manager, llmproxy), `analysis/analyze.py` (metric definitions) and `pipeline/` (traces, driver, runners, the rootless runtime). New work goes in new files under `autoresearch/`. The check is in `.claude/skills/governed-autoresearch/SKILL.md`.
 
 ## 3. Beliefs
 Status is one of: untested, supported, contradicted, confirmed-by-you.

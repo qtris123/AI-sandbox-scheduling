@@ -102,4 +102,4 @@ Spend: <about $X of $20 so far; say "estimate" if unsure>
 Each autoresearch session has a **$20** budget. It covers your own model usage and any subagents. Experiments run on synthetic traces and make no API calls; if one would (a real-agent run, say), that is an ask-first item. Track it, write the running total in LOG and in each commit's Spend line, and estimate from token counts if you cannot see the cost. At about $16 stop starting new experiments, finish and record the current one, and write the LOG entry. At $20 stop. Needing more is an ask-first item.
 
 ## Hard stops
-Never use sudo. Never state a number you cannot trace to a file or command in the card. Never change an evaluation after seeing results. Do not look at held-out data before the prediction is written.
+Never use sudo. Never edit this SKILL.md (it sits outside `autoresearch/`, so the frozen check would flag it anyway); propose rule changes in INBOX. Never state a number you cannot trace to a file or command in the card. Never change an evaluation after seeing results. Do not look at held-out data before the prediction is written.

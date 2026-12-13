@@ -1,6 +1,6 @@
 # What existing autoresearch tools do, and what this skill took from them
 
-Background note, not read by the agent at run time. The skill itself is `autoresearch/SKILL.md`.
+Background note, not read by the agent at run time. The skill itself is `.claude/skills/governed-autoresearch/SKILL.md`.
 
 Surveyed 2026-12-11 by a research subagent that opened each page ([F] fetched and read, [S] search snippet only). I re-checked that the repositories at items 1, 2 and 4 and the arXiv papers EviBound (2511.05524), Evaluating Sakana's AI Scientist (2502.14297) and The More You Automate, the Less You See (2509.08713) exist; I did not read the other sources myself, so treat their descriptions as the survey's, not mine.
 
