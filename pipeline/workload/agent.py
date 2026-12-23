@@ -19,7 +19,12 @@ import sys
 import time
 from urllib.parse import urlparse
 
-LIGHT = {"Read", "Write", "Edit", "MultiEdit", "Glob", "Grep", "LS", "TodoWrite"}
+LIGHT = {
+    "Read", "Write", "Edit", "MultiEdit", "NotebookRead", "NotebookEdit",
+    "Glob", "Grep", "LS", "TodoRead", "TodoWrite",
+    "WebFetch", "WebSearch", "Task", "Agent", "AskUserQuestion",
+    "EnterPlanMode", "ExitPlanMode", "BashOutput", "KillShell", "KillBash",
+}
 
 
 def spin_worker(iters: int, mem_mb: int) -> None:
@@ -129,6 +134,7 @@ def main() -> int:
             tool_input = {
                 "kind": turn.get("kind", "cpu"),
                 "ref_s": turn.get("ref_s", 0.2),
+                "sleep_s": turn.get("sleep_s", 0.0),
                 "procs": turn.get("procs", 0),
                 "iters": turn.get("iters", 0),
                 "mem_mb": turn.get("mem_mb", 0),
@@ -173,7 +179,11 @@ def main() -> int:
                 procs = int(inp["procs"])
                 iters = int(inp["iters"])
                 mem_mb = int(inp.get("mem_mb", 0))
-                run_heavy(kind, procs, iters, mem_mb)
+                sleep_s = float(inp.get("sleep_s", 0.0))
+                if iters > 0 and procs > 0:
+                    run_heavy(kind, procs, iters, mem_mb)
+                if sleep_s > 0:
+                    time.sleep(sleep_s)
             tool_s = time.monotonic() - s0
 
             log(
