@@ -19,7 +19,7 @@ fi
 cd "$REPO_ROOT"
 export PATH="/usr/local/go/bin:$HOME/go/bin:$HOME/.local/go/bin:$PATH"
 
-PRESET="${PRESET:-scholar_contended}"
+PRESET="${PRESET:-tbsci_scholar_56c}"
 CPUSET="${CPUSET:-0-27,64-91}"
 KIND="${KIND:-cpu}"
 MEM_MB="${MEM_MB:-0}"

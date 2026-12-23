@@ -1,29 +1,38 @@
 #!/usr/bin/env bash
 # Unified experiment suite runner for both Laptop (containerd) and Scholar (rootless).
 #
-# Runs TideBox-aligned same-session blocks:
+# Compiles real recorded traces from Terminal-Bench Science (run1, Sonnet 5.5) via
+# pipeline/workload/real_trace.py (unless --trace is supplied) and runs TideBox-aligned blocks:
 #   - strict (time-scale 0) x N_REFS  -> TideBox --speed 0 fidelity reference
 #   - strict (time-scale 1) x 2       -> strict throughput baseline & recorded-pace noise floor
 #   - overcommit (0.6, 0.8, 1.0)      -> time-scale 1
 #   - tidesand (0.55, 0.7, 0.85)      -> time-scale 1 (mechanisms=defer, bandwidth=0)
 #
 # Usage:
-#   bash pipeline/runners/run_suite.sh --mode containerd --preset smoke --smoke
-#   bash pipeline/runners/run_suite.sh --mode containerd --preset laptop_8c
-#   bash pipeline/runners/run_suite.sh --mode rootless   --preset scholar_56c --cpuset 0-27,64-91
+#   bash pipeline/runners/run_suite.sh --mode containerd --smoke
+#   bash pipeline/runners/run_suite.sh --mode containerd --preset tbsci_laptop_124c
+#   bash pipeline/runners/run_suite.sh --mode containerd --preset tbsci_laptop_12c
+#   bash pipeline/runners/run_suite.sh --mode rootless   --preset tbsci_scholar_56c --cpuset 0-27,64-91
 set -euo pipefail
 
-MODE="containerd"     # containerd | rootless
-PRESET="laptop_8c"    # smoke | laptop_8c | scholar_56c
+MODE="containerd"            # containerd | rootless
+PRESET="tbsci_laptop_124c"   # tbsci_smoke | tbsci_laptop_12c | tbsci_laptop_124c | tbsci_scholar_56c
 SMOKE=0
-SEED=0
 KIND="cpu"
 MEM_MB=0
 CPUSET=""
 POOL_MEM=""
 LABEL=""
 TASKS=""
+TRACE_CPUS=""
 ARRIVAL=""
+REPEAT=""
+MAX_TASK_S=""
+MAX_TURN_S=""
+CPU_CAP=""
+MAX_MEM_MB=""
+TRACE_IN=""
+DATA_DIR=""
 N_SPEED0_REFS=3
 N_STRICT_LIVE=2
 ROOTLESS_BIN=""
@@ -33,15 +42,22 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --mode) MODE="$2"; shift ;;
     --preset) PRESET="$2"; shift ;;
-    --smoke) SMOKE=1; PRESET="smoke" ;;
-    --seed) SEED="$2"; shift ;;
+    --smoke) SMOKE=1; PRESET="tbsci_smoke" ;;
     --kind) KIND="$2"; shift ;;
     --mem-mb) MEM_MB="$2"; shift ;;
     --cpuset) CPUSET="$2"; shift ;;
     --pool-mem) POOL_MEM="$2"; shift ;;
     --label) LABEL="$2"; shift ;;
     --tasks) TASKS="$2"; shift ;;
+    --cpus) TRACE_CPUS="$2"; shift ;;
     --arrival) ARRIVAL="$2"; shift ;;
+    --repeat) REPEAT="$2"; shift ;;
+    --max-task-s) MAX_TASK_S="$2"; shift ;;
+    --max-turn-s) MAX_TURN_S="$2"; shift ;;
+    --cpu-cap) CPU_CAP="$2"; shift ;;
+    --max-mem-mb) MAX_MEM_MB="$2"; shift ;;
+    --trace) TRACE_IN="$2"; shift ;;
+    --data-dir) DATA_DIR="$2"; shift ;;
     --refs) N_SPEED0_REFS="$2"; shift ;;
     --rootless-bin) ROOTLESS_BIN="$2"; shift ;;
     --out-root) OUT_ROOT="$2"; shift ;;
@@ -54,26 +70,33 @@ done
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO_ROOT"
 
-# If running under WSL on /mnt/* in containerd mode, copy to ~/ai_sandbox_run for fast bind mounts
+# If running under WSL on /mnt/* in containerd mode, stage code into ~/unified_stage for fast bind mounts.
 if [ "$MODE" = "containerd" ]; then
   case "$REPO_ROOT" in
     /mnt/*)
       STAGE="$HOME/unified_stage"
       mkdir -p "$STAGE"
-      rsync -a --delete --exclude '.git' --exclude 'runs' --exclude 'legacy' --exclude 'hardware_study' --exclude 'learning' --exclude 'tidelet/tidebox' "$REPO_ROOT/" "$STAGE/"
+      rsync -a --delete --exclude '.git' --exclude 'runs' --exclude 'legacy' \
+        --exclude 'hardware_study' --exclude 'learning' --exclude 'tidelet/tidebox' \
+        --exclude 'pipeline/data' "$REPO_ROOT/" "$STAGE/"
       exec bash "$STAGE/pipeline/runners/run_suite.sh" \
         --mode "$MODE" --preset "$PRESET" \
         $([ "$SMOKE" -eq 1 ] && echo "--smoke") \
-        --seed "$SEED" --kind "$KIND" --mem-mb "$MEM_MB" \
+        --kind "$KIND" --mem-mb "$MEM_MB" \
         ${CPUSET:+--cpuset "$CPUSET"} ${POOL_MEM:+--pool-mem "$POOL_MEM"} \
-        ${LABEL:+--label "$LABEL"} ${TASKS:+--tasks "$TASKS"} ${ARRIVAL:+--arrival "$ARRIVAL"} \
+        ${LABEL:+--label "$LABEL"} ${TASKS:+--tasks "$TASKS"} \
+        ${TRACE_CPUS:+--cpus "$TRACE_CPUS"} ${ARRIVAL:+--arrival "$ARRIVAL"} \
+        ${REPEAT:+--repeat "$REPEAT"} ${MAX_TASK_S:+--max-task-s "$MAX_TASK_S"} \
+        ${MAX_TURN_S:+--max-turn-s "$MAX_TURN_S"} ${CPU_CAP:+--cpu-cap "$CPU_CAP"} \
+        ${MAX_MEM_MB:+--max-mem-mb "$MAX_MEM_MB"} ${TRACE_IN:+--trace "$TRACE_IN"} \
+        --data-dir "${DATA_DIR:-$REPO_ROOT/pipeline/data}" \
         --refs "$N_SPEED0_REFS" --out-root "${OUT_ROOT:-$REPO_ROOT/runs}"
       ;;
   esac
 fi
 
 if [ -z "$CPUSET" ]; then
-  if [ "$PRESET" = "scholar_56c" ]; then
+  if [ "$PRESET" = "tbsci_scholar_56c" ]; then
     CPUSET="0-27,64-91"
   else
     CPUSET="0,2,4,6,8,10,12,14"
@@ -181,12 +204,23 @@ start_daemon() {
   fi
 }
 
-# Generate canonical trace calibrated to this host
+# Compile canonical real-trace trace.json calibrated to this host (or reuse --trace).
 TRACE="$SESS_DIR/trace.json"
-GEN_ARGS=(--preset "$PRESET" --seed "$SEED" --kind "$KIND" --mem-mb "$MEM_MB" --out "$TRACE")
-[ -n "$TASKS" ] && GEN_ARGS+=(--tasks "$TASKS")
-[ -n "$ARRIVAL" ] && GEN_ARGS+=(--arrival "$ARRIVAL")
-python3 "$REPO_ROOT/pipeline/workload/make_trace.py" "${GEN_ARGS[@]}"
+if [ -n "$TRACE_IN" ]; then
+  cp "$TRACE_IN" "$TRACE"
+else
+  GEN_ARGS=(--preset "$PRESET" --kind "$KIND" --mem-mb "$MEM_MB" --out "$TRACE")
+  [ -n "$DATA_DIR" ] && GEN_ARGS+=(--data-dir "$DATA_DIR")
+  [ -n "$TASKS" ] && GEN_ARGS+=(--tasks "$TASKS")
+  [ -n "$TRACE_CPUS" ] && GEN_ARGS+=(--cpus "$TRACE_CPUS")
+  [ -n "$ARRIVAL" ] && GEN_ARGS+=(--arrival "$ARRIVAL")
+  [ -n "$REPEAT" ] && GEN_ARGS+=(--repeat "$REPEAT")
+  [ -n "$MAX_TASK_S" ] && GEN_ARGS+=(--max-task-s "$MAX_TASK_S")
+  [ -n "$MAX_TURN_S" ] && GEN_ARGS+=(--max-turn-s "$MAX_TURN_S")
+  [ -n "$CPU_CAP" ] && GEN_ARGS+=(--cpu-cap "$CPU_CAP")
+  [ -n "$MAX_MEM_MB" ] && GEN_ARGS+=(--max-mem-mb "$MAX_MEM_MB")
+  python3 "$REPO_ROOT/pipeline/workload/real_trace.py" "${GEN_ARGS[@]}"
+fi
 
 RUN_IDX=0
 # Incremental scoring so a Slurm kill still leaves results (needs >=1 speed0 ref).
